@@ -16,7 +16,7 @@ export interface B2BCopy {
   title: string;
   description: string;
   topCta: string;
-  hero: { sub: string; h1Rest: string; text: string; cta: string; orbitAlt: string };
+  hero: { sub: string; h1Rest: string; text: string; cta: string; clientQ: string; clientLink: string; orbitAlt: string };
   pillars: { h2: string; items: Array<{ title: string; text: string }> };
   system: {
     h2: string;
@@ -98,6 +98,8 @@ const pl: B2BCopy = {
     h1Rest: 'do przekłuwania uszu w Twoim salonie',
     text: "Medyczny system przekłuwania uszu z USA, z którego korzystają salony w ponad 70 krajach. Każdy kolczyk jest w sterylnej, jednorazowej kasecie. Nadaje się dla dzieci i dorosłych.",
     cta: 'Zapytaj o współpracę',
+    clientQ: 'Chcesz przekłuć uszy sobie lub dziecku?',
+    clientLink: 'Przekłuwanie uszu w Warszawie',
     orbitAlt: "Kolczyki Inverness MED wokół systemu do przekłuwania uszu",
   },
   pillars: {
@@ -295,6 +297,8 @@ const ru: B2BCopy = {
     h1Rest: 'для прокола ушей в вашем салоне',
     text: "Медицинская система прокола ушей из США. Ей пользуются салоны в более чем 70 странах. Каждая серьга в стерильной одноразовой кассете. Подходит детям и взрослым.",
     cta: 'Обсудить сотрудничество',
+    clientQ: 'Хотите проколоть уши себе или ребёнку?',
+    clientLink: 'Прокол ушей в Варшаве',
     orbitAlt: "Серьги Inverness MED вокруг системы для прокола ушей",
   },
   pillars: {
@@ -492,6 +496,8 @@ const uk: B2BCopy = {
     h1Rest: 'для проколювання вух у вашому салоні',
     text: "Медична система проколювання вух зі США. Нею користуються салони у понад 70 країнах. Кожна сережка в стерильній одноразовій касеті. Підходить дітям і дорослим.",
     cta: 'Обговорити співпрацю',
+    clientQ: 'Хочете проколоти вуха собі чи дитині?',
+    clientLink: 'Прокол вух у Варшаві',
     orbitAlt: "Сережки Inverness MED навколо системи для проколювання вух",
   },
   pillars: {
@@ -689,6 +695,8 @@ const en: B2BCopy = {
     h1Rest: 'ear piercing in your salon',
     text: "A medical ear piercing system from the USA, used by salons in more than 70 countries. Every earring comes in a sterile, single-use cassette. Suitable for children and adults.",
     cta: 'Ask about partnership',
+    clientQ: 'Want your or your child\'s ears pierced?',
+    clientLink: 'Ear piercing in Warsaw',
     orbitAlt: "Inverness MED earrings around the ear piercing system",
   },
   pillars: {

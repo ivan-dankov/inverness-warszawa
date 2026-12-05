@@ -21,6 +21,7 @@ import icBookOpenText from '../../assets/icons/phosphor/book-open-text.svg?raw';
 import icTarget from '../../assets/icons/phosphor/target.svg?raw';
 import icChatsCircle from '../../assets/icons/phosphor/chats-circle.svg?raw';
 import icNewTab from '../../assets/icons/phosphor/arrow-square-out.svg?raw';
+import icArrowRight from '../../assets/icons/phosphor/arrow-right.svg?raw';
 
 // Partner logos and photos come from each salon's public Booksy profile.
 import pGentle from '../../assets/b2b/partners/gentle-piercing-logo.jpg';
@@ -253,6 +254,12 @@ const jsCopy = c.js;
   .hero .sub{font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#9ec5f5;margin-bottom:20px}
   .hero p{color:#cfe0f5;font-size:16px;max-width:30em;margin-bottom:30px}
   .hero-cta{display:flex;gap:12px;flex-wrap:wrap}
+  .hero p.hero-alt{margin:18px 0 0;font-size:14px;line-height:1.5;color:#9ec5f5}
+  .hero-alt a{display:inline-flex;align-items:center;gap:6px;color:#fff;font-weight:700;text-decoration:underline;text-decoration-color:rgba(255,255,255,.35);text-underline-offset:3px}
+  .hero-alt a:hover{text-decoration-color:#fff}
+  .hero-alt a span{display:flex;transition:transform .3s cubic-bezier(.16,1,.3,1)}
+  .hero-alt a:hover span{transform:translateX(2px)}
+  .hero-alt svg{width:14px;height:14px}
   .btn{display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:15px;text-decoration:none;padding:14px 22px;border-radius:999px;transition:transform .2s,box-shadow .2s;border:0;cursor:pointer;font-family:inherit}
   .btn:active{transform:scale(.97)}
   .btn-gold{background:linear-gradient(135deg,#f56aa0,#e6437f);color:#fff;box-shadow:0 14px 30px -12px rgba(230,67,127,.65)}
@@ -460,6 +467,10 @@ const jsCopy = c.js;
     <div class="hero-cta">
       <a class="btn btn-gold" href="#kontakt">{c.hero.cta}</a>
     </div>
+    <p class="hero-alt">
+      {c.hero.clientQ}
+      <a href={`/${locale}`} data-consumer>{c.hero.clientLink}<span set:html={icon(icArrowRight)} /></a>
+    </p>
     <div class="orbit" role="img" aria-label={c.hero.orbitAlt}>
       <span class="ring ring-in" aria-hidden="true"></span>
       <span class="ring ring-out" aria-hidden="true"></span>
@@ -780,6 +791,13 @@ const jsCopy = c.js;
   document.querySelectorAll('[data-track]').forEach((el) => {
     el.addEventListener('click', () => {
       if (typeof gtag === 'function') gtag('event', 'b2b_contact_click', { method: el.dataset.track });
+    });
+  });
+
+  // visitors who came for an ear piercing appointment, not a partnership
+  document.querySelectorAll('[data-consumer]').forEach((el) => {
+    el.addEventListener('click', () => {
+      if (typeof gtag === 'function') gtag('event', 'consumer_link_click', { from: 'b2b_hero' });
     });
   });
 
