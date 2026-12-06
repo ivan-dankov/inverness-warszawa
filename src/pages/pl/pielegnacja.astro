@@ -1,7 +1,7 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { siteMetadata, generateAlternates } from '../../config/seo';
-import { getBreadcrumbSchema, getCanonicalUrl, getLocalizedPageUrl, getPageSEO, type Locale } from '../../lib/seo';
+import { getAftercareArticleSchema, getBreadcrumbSchema, getCanonicalUrl, getLocalizedPageUrl, getPageSEO, type Locale } from '../../lib/seo';
 import { t } from '../../lib/translations';
 import Aftercare from '../../components/Aftercare.astro';
 
@@ -15,6 +15,13 @@ const seo = {
 };
 
 const structuredData = [
+  await getAftercareArticleSchema({
+    locale,
+    title: t(locale, 'aftercare.title'),
+    description: seo.description,
+    url: seo.canonical,
+    image: seo.ogImage,
+  }),
   getBreadcrumbSchema([
     { name: t(locale, 'breadcrumb.home'), url: getCanonicalUrl(locale, '') },
     { name: t(locale, 'header.nav.aftercare'), url: seo.canonical },

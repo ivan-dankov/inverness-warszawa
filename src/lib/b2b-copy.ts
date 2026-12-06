@@ -91,7 +91,7 @@ const pl: B2BCopy = {
   ogLocale: 'pl_PL',
   title: 'Inverness MED: system przekłuwania uszu dla salonów',
   description:
-    "Inverness MED w Twoim salonie: sterylne, jednorazowe kasety, hipoalergiczne kolczyki, ponad 80 modeli oraz szkolenie teoretyczne i praktyczne. Warszawa i cała Polska.",
+    "Inverness MED w Twoim salonie: sterylne jednorazowe kasety, hipoalergiczne kolczyki, ponad 80 modeli, szkolenie teoretyczne i praktyczne. Cała Polska.",
   topCta: 'Zapytaj o współpracę',
   hero: {
     sub: 'Inverness MED Polska',
@@ -290,7 +290,7 @@ const ru: B2BCopy = {
   ogLocale: 'ru_RU',
   title: 'Inverness MED: система прокола ушей для салонов в Польше',
   description:
-    "Inverness MED в вашем салоне: стерильные одноразовые кассеты, гипоаллергенные серьги, больше 80 моделей, теоретическое и практическое обучение. Варшава и вся Польша.",
+    "Inverness MED в вашем салоне: стерильные одноразовые кассеты, гипоаллергенные серьги, 80+ моделей, теоретическое и практическое обучение. Вся Польша.",
   topCta: 'Сотрудничество',
   hero: {
     sub: 'Inverness MED Польша',

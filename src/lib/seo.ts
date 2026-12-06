@@ -151,6 +151,9 @@ export async function getArticleSchema(
     authorUrl?: string;
     locale: Locale;
     keywords?: string[];
+    /** Schema type: blog posts are BlogPosting, evergreen guides (aftercare) are Article. */
+    type?: 'BlogPosting' | 'Article';
+    section?: string;
   }
 ) {
   const siteConfig = getSiteConfig();
@@ -185,7 +188,7 @@ export async function getArticleSchema(
 
   return {
     '@context': 'https://schema.org',
-    '@type': 'BlogPosting',
+    '@type': post.type ?? 'BlogPosting',
     headline: post.title,
     description: post.description,
     url: post.url,
@@ -194,7 +197,7 @@ export async function getArticleSchema(
     dateModified,
     inLanguage: post.locale,
     ...(authorObject && { author: authorObject }),
-    articleSection: 'Blog',
+    articleSection: post.section ?? 'Blog',
     ...(post.keywords && post.keywords.length > 0 && { keywords: post.keywords.join(', ') }),
     publisher: {
       '@type': 'Organization',
@@ -212,6 +215,35 @@ export async function getArticleSchema(
       '@id': post.url,
     },
   };
+}
+
+/**
+ * Aftercare guide dates. Bump `modified` whenever the aftercare copy in
+ * src/content/translations/*.json changes, so crawlers see a real freshness signal.
+ */
+export const AFTERCARE_DATES = {
+  published: '2025-12-21',
+  modified: '2026-09-06', // 59009c4: aftercare facts aligned with the Inverness IFU
+} as const;
+
+export function getAftercareArticleSchema(page: {
+  locale: Locale;
+  title: string;
+  description: string;
+  url: string;
+  image: string;
+}) {
+  return getArticleSchema({
+    title: page.title,
+    description: page.description,
+    url: page.url,
+    image: page.image,
+    publishedAt: AFTERCARE_DATES.published,
+    updatedAt: AFTERCARE_DATES.modified,
+    locale: page.locale,
+    type: 'Article',
+    section: 'Aftercare',
+  });
 }
 
 /**
