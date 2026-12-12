@@ -720,6 +720,7 @@
     "analyticsText": "Google Analytics: сколько людей посещает сайт и что они нажимают.",
     "marketingTitle": "Маркетинговые",
     "marketingText": "Google Ads и Meta Pixel: измеряют эффективность рекламы и позволяют показывать её тем, кто уже был на сайте.",
-    "footerLink": "Настройки cookie"
+    "footerLink": "Настройки cookie",
+    "policyLink": "Политика конфиденциальности"
   }
 }

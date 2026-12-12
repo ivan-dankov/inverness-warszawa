@@ -62,8 +62,8 @@ export const GET: APIRoute = async () => {
     );
   });
 
-  // --- Static pages (services index, contact, aftercare) ---
-  const staticPageKeys = ['services', 'contact', 'aftercare'] as const;
+  // --- Static pages (services index, contact, aftercare, privacy) ---
+  const staticPageKeys = ['services', 'contact', 'aftercare', 'privacy'] as const;
   staticPageKeys.forEach((pageKey) => {
     const group: UrlGroup = {};
     locales.forEach((locale) => {

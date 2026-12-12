@@ -26,6 +26,12 @@ export const PAGE_SLUGS = {
     uk: 'dogliad',
     ru: 'ukhod',
   },
+  privacy: {
+    pl: 'polityka-prywatnosci',
+    en: 'privacy-policy',
+    uk: 'polityka-konfidentsiinosti',
+    ru: 'politika-konfidentsialnosti',
+  },
 } as const;
 
 export type PageSlugKey = keyof typeof PAGE_SLUGS;

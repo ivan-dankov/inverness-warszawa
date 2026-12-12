@@ -94,6 +94,12 @@ export const siteMetadata = {
             en: '/en/aftercare',
             ru: '/ru/ukhod',
             uk: '/uk/dogliad'
+        },
+        privacy: {
+            pl: '/pl/polityka-prywatnosci',
+            en: '/en/privacy-policy',
+            ru: '/ru/politika-konfidentsialnosti',
+            uk: '/uk/polityka-konfidentsiinosti'
         }
     }
 };

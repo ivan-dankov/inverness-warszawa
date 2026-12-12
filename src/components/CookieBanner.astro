@@ -8,7 +8,7 @@
  * the B2B page, which does not load Tailwind.
  */
 import { t } from '../lib/translations';
-import type { Locale } from '../lib/seo';
+import { PAGE_SLUGS, type Locale } from '../lib/seo';
 
 interface Props {
   locale: Locale;
@@ -20,7 +20,9 @@ const c = (key: string) => t(locale, `cookies.${key}`);
 
 <div id="gp-cookie" class="gpc" role="dialog" aria-labelledby="gpc-title" aria-describedby="gpc-text" hidden>
   <p id="gpc-title" class="gpc-title">{c('title')}</p>
-  <p id="gpc-text" class="gpc-text">{c('text')}</p>
+  <p id="gpc-text" class="gpc-text">
+    {c('text')} <a href={`/${locale}/${PAGE_SLUGS.privacy[locale]}`}>{c('policyLink')}</a>
+  </p>
 
   <div class="gpc-prefs" data-gpc-prefs hidden>
     <label class="gpc-row">
@@ -82,6 +84,12 @@ const c = (key: string) => t(locale, `cookies.${key}`);
   .gpc-text {
     margin: 0 0 16px;
     color: hsl(var(--muted-foreground, 215 16% 47%));
+  }
+  .gpc-text a {
+    color: hsl(var(--primary, 221 43% 50%));
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    white-space: nowrap;
   }
   .gpc-prefs {
     display: grid;

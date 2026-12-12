@@ -761,6 +761,7 @@
     "analyticsText": "Google Analytics: how many people visit the site and what they click.",
     "marketingTitle": "Marketing",
     "marketingText": "Google Ads and Meta Pixel: measure how ads perform and let us show ads to people who visited the site.",
-    "footerLink": "Cookie settings"
+    "footerLink": "Cookie settings",
+    "policyLink": "Privacy policy"
   }
 }

@@ -790,6 +790,7 @@
     "analyticsText": "Google Analytics: ile osób odwiedza stronę i co na niej klikają.",
     "marketingTitle": "Marketingowe",
     "marketingText": "Google Ads i Meta Pixel: mierzą skuteczność reklam i pozwalają pokazywać je osobom, które odwiedziły stronę.",
-    "footerLink": "Ustawienia cookies"
+    "footerLink": "Ustawienia cookies",
+    "policyLink": "Polityka prywatności"
   }
 }

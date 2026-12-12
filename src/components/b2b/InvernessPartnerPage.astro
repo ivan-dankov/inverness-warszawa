@@ -8,7 +8,7 @@ import { Image } from 'astro:assets';
 import ConsentScripts from '../ConsentScripts.astro';
 import CookieBanner from '../CookieBanner.astro';
 import { t } from '../../lib/translations';
-import type { Locale } from '../../lib/seo';
+import { PAGE_SLUGS, type Locale } from '../../lib/seo';
 import { b2bCopy, b2bLocales, b2bPath } from '../../lib/b2b-copy';
 
 import invernessSystem from '../../assets/inverness-system.png';
@@ -403,6 +403,7 @@ const jsCopy = c.js;
   .field input[aria-invalid="true"]{border-color:#f56aa0}
   .row2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
   .consent{display:flex;gap:10px;align-items:flex-start;font-size:12.5px;color:#bcd4f2;line-height:1.45}
+  .consent a{color:inherit;text-decoration:underline;text-underline-offset:2px}
   .consent input{width:20px;height:20px;flex-shrink:0;margin-top:1px;accent-color:#e6437f}
   .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
   .lead-form .btn{justify-content:center;margin-top:4px}
@@ -693,7 +694,7 @@ const jsCopy = c.js;
       </div>
       <label class="consent" for="lf-consent">
         <input id="lf-consent" name="consent" type="checkbox" required>
-        <span>{c.contact.consent}</span>
+        <span>{c.contact.consent} <a href={`/${locale}/${PAGE_SLUGS.privacy[locale]}`} target="_blank">{t(locale, 'cookies.policyLink')}</a></span>
       </label>
       <div class="form-msg err" id="lf-error" role="alert" hidden></div>
       <button class="btn btn-gold" type="submit" id="lf-submit">{c.contact.submit}</button>
@@ -732,7 +733,7 @@ const jsCopy = c.js;
     <div class="footer-note">
       {c.contact.footer}<br>
       Ursynowska 10/1, 02-605 Warszawa · <a href={`/${locale}`}>gentlepiercing.pl</a><br>
-      <a href="#" data-gpc-open>{t(locale, 'cookies.footerLink')}</a>
+      <a href={`/${locale}/${PAGE_SLUGS.privacy[locale]}`}>{t(locale, 'cookies.policyLink')}</a> · <a href="#" data-gpc-open>{t(locale, 'cookies.footerLink')}</a>
     </div>
   </div>
 </section>

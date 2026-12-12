@@ -1,0 +1,93 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { siteMetadata, generateAlternates } from '../config/seo';
+import { getBreadcrumbSchema, getCanonicalUrl, getLocalizedPageUrl, type Locale } from '../lib/seo';
+import { t } from '../lib/translations';
+import { privacyPolicy } from '../content/privacy-policy';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const policy = privacyPolicy[locale];
+
+const seo = {
+  title: policy.metaTitle,
+  description: policy.metaDescription,
+  canonical: getLocalizedPageUrl('privacy', locale),
+  hreflang: generateAlternates('privacy'),
+  ogImage: siteMetadata.defaultOgImage,
+};
+
+const structuredData = [
+  getBreadcrumbSchema([
+    { name: t(locale, 'breadcrumb.home'), url: getCanonicalUrl(locale, '') },
+    { name: policy.title, url: seo.canonical },
+  ]),
+];
+---
+
+<BaseLayout locale={locale} seo={seo} structuredData={structuredData}>
+  <div class="container mx-auto px-4 sm:px-6 lg:px-8 py-12 max-w-3xl">
+    <nav class="mb-8" aria-label="Breadcrumb">
+      <ol class="flex items-center flex-wrap gap-x-2 gap-y-1 text-sm text-muted-foreground">
+        <li>
+          <a href={`/${locale}`} class="hover:text-primary transition-colors">
+            {t(locale, 'breadcrumb.home')}
+          </a>
+        </li>
+        <li class="flex items-center">
+          <span class="mx-2">/</span>
+          <span class="text-foreground font-medium">{policy.title}</span>
+        </li>
+      </ol>
+    </nav>
+
+    <h1 class="text-4xl sm:text-5xl font-bold text-foreground mb-4">{policy.title}</h1>
+    <p class="text-sm text-muted-foreground mb-6">{policy.updated}</p>
+    <p class="text-lg text-muted-foreground mb-12">{policy.intro}</p>
+
+    <div class="space-y-10 text-foreground leading-relaxed [&_a]:text-primary [&_a]:underline [&_a]:underline-offset-4 [&_a:hover]:text-primary/80">
+      {policy.sections.map((section) => (
+        <section>
+          <h2 class="text-2xl font-bold mb-4">{section.heading}</h2>
+          <div class="space-y-4">
+            {section.blocks.map((block) =>
+              'p' in block ? (
+                <p set:html={block.p} />
+              ) : 'ul' in block ? (
+                <ul class="list-disc pl-5 space-y-2 marker:text-primary">
+                  {block.ul.map((item) => <li set:html={item} />)}
+                </ul>
+              ) : (
+                <div class="overflow-x-auto -mx-4 px-4 sm:mx-0 sm:px-0">
+                  <table class="w-full min-w-[560px] text-sm text-left border-collapse">
+                    <thead>
+                      <tr class="border-b border-border">
+                        {block.table.head.map((cell) => (
+                          <th scope="col" class="py-3 pr-4 font-semibold">{cell}</th>
+                        ))}
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {block.table.rows.map((row) => (
+                        <tr class="border-b border-border align-top">
+                          {row.map((cell, i) => (
+                            <td class:list={['py-3 pr-4', i === 0 ? 'font-medium break-words' : 'text-muted-foreground']}>
+                              {cell}
+                            </td>
+                          ))}
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              ),
+            )}
+          </div>
+        </section>
+      ))}
+    </div>
+  </div>
+</BaseLayout>
