@@ -706,5 +706,20 @@
     },
     "footerHeading": "Районы и окрестности",
     "serviceCrossLink": "Зону и время выезда мы описали отдельно для"
+  },
+  "cookies": {
+    "title": "Файлы cookie",
+    "text": "С вашего согласия мы используем Google Analytics и рекламные cookie Google и Meta (Facebook, Instagram). Они показывают нам, откуда приходят клиенты. Изменить решение можно в любой момент внизу страницы.",
+    "accept": "Принять все",
+    "reject": "Отклонить",
+    "settings": "Настройки",
+    "save": "Сохранить выбор",
+    "necessaryTitle": "Необходимые",
+    "necessaryText": "Запоминают ваш выбор по cookie. Всегда включены.",
+    "analyticsTitle": "Аналитические",
+    "analyticsText": "Google Analytics: сколько людей посещает сайт и что они нажимают.",
+    "marketingTitle": "Маркетинговые",
+    "marketingText": "Google Ads и Meta Pixel: измеряют эффективность рекламы и позволяют показывать её тем, кто уже был на сайте.",
+    "footerLink": "Настройки cookie"
   }
 }

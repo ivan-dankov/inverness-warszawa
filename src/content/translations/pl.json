@@ -776,5 +776,20 @@
     },
     "footerHeading": "Dzielnice i okolice",
     "serviceCrossLink": "Zasięg i czas dojazdu opisaliśmy osobno dla"
+  },
+  "cookies": {
+    "title": "Pliki cookies",
+    "text": "Za Twoją zgodą używamy Google Analytics oraz cookies reklamowych Google i Meta (Facebook, Instagram). Pomagają nam sprawdzić, skąd przychodzą klienci. Decyzję zmienisz w każdej chwili w stopce strony.",
+    "accept": "Akceptuję wszystkie",
+    "reject": "Odrzucam",
+    "settings": "Ustawienia",
+    "save": "Zapisz wybór",
+    "necessaryTitle": "Niezbędne",
+    "necessaryText": "Zapamiętują Twój wybór dotyczący cookies. Zawsze włączone.",
+    "analyticsTitle": "Analityczne",
+    "analyticsText": "Google Analytics: ile osób odwiedza stronę i co na niej klikają.",
+    "marketingTitle": "Marketingowe",
+    "marketingText": "Google Ads i Meta Pixel: mierzą skuteczność reklam i pozwalają pokazywać je osobom, które odwiedziły stronę.",
+    "footerLink": "Ustawienia cookies"
   }
 }

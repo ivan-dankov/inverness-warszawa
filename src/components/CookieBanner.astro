@@ -1,0 +1,230 @@
+---
+/**
+ * Cookie consent banner. Shows on the first visit (or after 12 months) and again from any
+ * element with `data-gpc-open` (the footer link). Accept and Reject carry equal weight, as
+ * Polish/EU rules expect. The logic that actually gates tracking lives in ConsentScripts.astro.
+ *
+ * Styles are plain scoped CSS with the site's tokens as fallbacks, so the banner also works on
+ * the B2B page, which does not load Tailwind.
+ */
+import { t } from '../lib/translations';
+import type { Locale } from '../lib/seo';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const c = (key: string) => t(locale, `cookies.${key}`);
+---
+
+<div id="gp-cookie" class="gpc" role="dialog" aria-labelledby="gpc-title" aria-describedby="gpc-text" hidden>
+  <p id="gpc-title" class="gpc-title">{c('title')}</p>
+  <p id="gpc-text" class="gpc-text">{c('text')}</p>
+
+  <div class="gpc-prefs" data-gpc-prefs hidden>
+    <label class="gpc-row">
+      <input type="checkbox" checked disabled />
+      <span><strong>{c('necessaryTitle')}</strong>{c('necessaryText')}</span>
+    </label>
+    <label class="gpc-row">
+      <input type="checkbox" name="analytics" />
+      <span><strong>{c('analyticsTitle')}</strong>{c('analyticsText')}</span>
+    </label>
+    <label class="gpc-row">
+      <input type="checkbox" name="marketing" />
+      <span><strong>{c('marketingTitle')}</strong>{c('marketingText')}</span>
+    </label>
+  </div>
+
+  <div class="gpc-actions">
+    <button type="button" class="gpc-btn" data-gpc="reject">{c('reject')}</button>
+    <button type="button" class="gpc-btn" data-gpc="accept">{c('accept')}</button>
+    <button type="button" class="gpc-btn gpc-btn-wide" data-gpc="save" hidden>{c('save')}</button>
+  </div>
+  <button type="button" class="gpc-link" data-gpc="settings">{c('settings')}</button>
+</div>
+
+<style>
+  .gpc {
+    position: fixed;
+    z-index: 60;
+    left: 12px;
+    right: 12px;
+    bottom: max(12px, env(safe-area-inset-bottom));
+    max-width: 420px;
+    max-height: calc(100vh - 24px);
+    overflow-y: auto;
+    padding: 20px;
+    background: hsl(var(--card, 0 0% 100%));
+    color: hsl(var(--foreground, 215 25% 27%));
+    border: 1px solid hsl(var(--border, 214 32% 91%));
+    border-radius: var(--radius, 0.75rem);
+    box-shadow: var(--shadow-card, 0 8px 32px -8px hsl(221 43% 50% / 0.15));
+    font-size: 14px;
+    line-height: 1.5;
+  }
+  .gpc[hidden] {
+    display: none;
+  }
+  @media (min-width: 640px) {
+    .gpc {
+      left: 24px;
+      right: auto;
+      bottom: 24px;
+    }
+  }
+  .gpc-title {
+    margin: 0 0 6px;
+    font-size: 15px;
+    font-weight: 700;
+  }
+  .gpc-text {
+    margin: 0 0 16px;
+    color: hsl(var(--muted-foreground, 215 16% 47%));
+  }
+  .gpc-prefs {
+    display: grid;
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+  .gpc-prefs[hidden] {
+    display: none;
+  }
+  .gpc-row {
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+    cursor: pointer;
+  }
+  .gpc-row input {
+    width: 18px;
+    height: 18px;
+    margin-top: 2px;
+    flex-shrink: 0;
+    accent-color: hsl(var(--primary, 221 43% 50%));
+  }
+  .gpc-row input:disabled {
+    cursor: not-allowed;
+  }
+  .gpc-row span {
+    color: hsl(var(--muted-foreground, 215 16% 47%));
+  }
+  .gpc-row strong {
+    display: block;
+    font-weight: 600;
+    color: hsl(var(--foreground, 215 25% 27%));
+  }
+  .gpc-actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+  .gpc-btn {
+    height: 44px;
+    padding: 0 12px;
+    border-radius: var(--radius, 0.75rem);
+    border: 1px solid hsl(var(--primary, 221 43% 50%));
+    background: transparent;
+    color: hsl(var(--primary, 221 43% 50%));
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background-color 0.15s ease, color 0.15s ease;
+  }
+  .gpc-btn:hover {
+    background: hsl(var(--primary, 221 43% 50%));
+    color: hsl(var(--primary-foreground, 0 0% 100%));
+  }
+  .gpc-btn[hidden] {
+    display: none;
+  }
+  .gpc-btn-wide {
+    grid-column: 1 / -1;
+  }
+  .gpc-link {
+    display: block;
+    margin: 12px auto 0;
+    padding: 4px 8px;
+    background: none;
+    border: 0;
+    font: inherit;
+    font-size: 13px;
+    color: hsl(var(--muted-foreground, 215 16% 47%));
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    cursor: pointer;
+  }
+  .gpc-link[hidden] {
+    display: none;
+  }
+  .gpc-btn:focus-visible,
+  .gpc-link:focus-visible,
+  .gpc-row input:focus-visible {
+    outline: 2px solid hsl(var(--ring, 221 43% 50%));
+    outline-offset: 2px;
+  }
+</style>
+
+<script>
+  type Choice = { analytics: boolean; marketing: boolean };
+  type ConsentApi = {
+    get(): (Choice & { ts: number }) | null;
+    set(choice: Choice): void;
+  };
+
+  const api = (window as unknown as { gpConsent?: ConsentApi }).gpConsent;
+  const root = document.getElementById('gp-cookie');
+
+  if (api && root) {
+    const prefs = root.querySelector<HTMLElement>('[data-gpc-prefs]')!;
+    const analytics = root.querySelector<HTMLInputElement>('input[name="analytics"]')!;
+    const marketing = root.querySelector<HTMLInputElement>('input[name="marketing"]')!;
+    const button = (name: string) => root.querySelector<HTMLButtonElement>(`[data-gpc="${name}"]`)!;
+    let opener: HTMLElement | null = null;
+
+    const show = (withPrefs: boolean, focus: boolean) => {
+      const current = api.get();
+      analytics.checked = Boolean(current?.analytics);
+      marketing.checked = Boolean(current?.marketing);
+      prefs.hidden = !withPrefs;
+      button('save').hidden = !withPrefs;
+      button('settings').hidden = withPrefs;
+      root.hidden = false;
+      if (focus) (withPrefs ? analytics : button('reject')).focus();
+    };
+
+    const close = () => {
+      root.hidden = true;
+      opener?.focus();
+      opener = null;
+    };
+
+    const choose = (choice: Choice) => {
+      close();
+      api.set(choice);
+    };
+
+    button('accept').addEventListener('click', () => choose({ analytics: true, marketing: true }));
+    button('reject').addEventListener('click', () => choose({ analytics: false, marketing: false }));
+    button('save').addEventListener('click', () =>
+      choose({ analytics: analytics.checked, marketing: marketing.checked }),
+    );
+    button('settings').addEventListener('click', () => show(true, true));
+
+    document.addEventListener('click', (event) => {
+      const trigger = (event.target as Element | null)?.closest?.('[data-gpc-open]');
+      if (!(trigger instanceof HTMLElement)) return;
+      event.preventDefault();
+      opener = trigger;
+      show(true, true);
+    });
+
+    root.addEventListener('keydown', (event) => {
+      // Escape only dismisses when a choice already exists; a first visit needs an answer.
+      if (event.key === 'Escape' && api.get()) close();
+    });
+
+    if (!api.get()) show(false, false);
+  }
+</script>

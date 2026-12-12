@@ -747,5 +747,20 @@
     },
     "footerHeading": "Districts and areas",
     "serviceCrossLink": "We describe travel times and coverage separately for"
+  },
+  "cookies": {
+    "title": "Cookies",
+    "text": "With your consent we use Google Analytics and advertising cookies from Google and Meta (Facebook, Instagram). They show us where our clients come from. You can change your choice at any time in the page footer.",
+    "accept": "Accept all",
+    "reject": "Reject",
+    "settings": "Settings",
+    "save": "Save choice",
+    "necessaryTitle": "Necessary",
+    "necessaryText": "Remember your cookie choice. Always on.",
+    "analyticsTitle": "Analytics",
+    "analyticsText": "Google Analytics: how many people visit the site and what they click.",
+    "marketingTitle": "Marketing",
+    "marketingText": "Google Ads and Meta Pixel: measure how ads perform and let us show ads to people who visited the site.",
+    "footerLink": "Cookie settings"
   }
 }

@@ -1,0 +1,146 @@
+---
+/**
+ * Consent-gated tracking for <head>. Put it first in <head>.
+ *
+ * Nothing that sets tracking cookies loads before the visitor agrees:
+ * - Google tag (GA4, also feeds Google Ads) loads after analytics or marketing consent,
+ *   with Google Consent Mode v2 signals set to match the choice.
+ * - Meta Pixel loads after marketing consent. Its calls (PageView, booking clicks) queue
+ *   in the fbq stub meanwhile and are sent only if consent is given on this page.
+ *
+ * The choice is kept in localStorage (`gp_consent_v1`) for 12 months.
+ * CookieBanner.astro is the UI; it talks to `window.gpConsent`.
+ */
+import { META_PIXEL_ID } from '../lib/analytics';
+
+interface Props {
+  /** Load the Meta Pixel on this page (off for the B2B salon page). */
+  metaPixel?: boolean;
+}
+
+const { metaPixel = true } = Astro.props;
+const pixelId = metaPixel ? META_PIXEL_ID : '';
+---
+
+<script is:inline define:vars={{ gaId: 'G-5XNL50H7LN', pixelId }}>
+  var KEY = 'gp_consent_v1';
+  var MAX_AGE = 365 * 24 * 60 * 60 * 1000;
+
+  window.dataLayer = window.dataLayer || [];
+  window.gtag = window.gtag || function () { window.dataLayer.push(arguments); };
+  var gtag = window.gtag;
+
+  gtag('consent', 'default', {
+    ad_storage: 'denied',
+    ad_user_data: 'denied',
+    ad_personalization: 'denied',
+    analytics_storage: 'denied',
+    wait_for_update: 500,
+  });
+  gtag('set', 'ads_data_redaction', true);
+
+  if (pixelId && !window.fbq) {
+    var n = (window.fbq = function () {
+      n.callMethod ? n.callMethod.apply(n, arguments) : n.queue.push(arguments);
+    });
+    window._fbq = n;
+    n.push = n;
+    n.loaded = true;
+    n.version = '2.0';
+    n.queue = [];
+    window.fbq('init', pixelId);
+    window.fbq('track', 'PageView');
+  }
+
+  function afterLoad(fn) {
+    var idle = function () {
+      if ('requestIdleCallback' in window) requestIdleCallback(fn, { timeout: 2000 });
+      else setTimeout(fn, 1000);
+    };
+    if (document.readyState === 'complete') idle();
+    else window.addEventListener('load', idle);
+  }
+
+  function addScript(src) {
+    var s = document.createElement('script');
+    s.async = true;
+    s.src = src;
+    document.head.appendChild(s);
+  }
+
+  var gaLoaded = false;
+  var pixelLoaded = false;
+
+  function apply(c) {
+    clearTrackingCookies(c);
+    if (!c.marketing && pixelLoaded) window.fbq('consent', 'revoke');
+    gtag('consent', 'update', {
+      analytics_storage: c.analytics ? 'granted' : 'denied',
+      ad_storage: c.marketing ? 'granted' : 'denied',
+      ad_user_data: c.marketing ? 'granted' : 'denied',
+      ad_personalization: c.marketing ? 'granted' : 'denied',
+    });
+    if ((c.analytics || c.marketing) && !gaLoaded) {
+      gaLoaded = true;
+      afterLoad(function () {
+        addScript('https://www.googletagmanager.com/gtag/js?id=' + gaId);
+        gtag('js', new Date());
+        gtag('config', gaId);
+      });
+    }
+    if (c.marketing && pixelId && !pixelLoaded) {
+      pixelLoaded = true;
+      afterLoad(function () {
+        addScript('https://connect.facebook.net/en_US/fbevents.js');
+      });
+    }
+  }
+
+  // Removes cookies left from a category the visitor has declined (e.g. after withdrawing).
+  function clearTrackingCookies(c) {
+    var patterns = [];
+    if (!c.analytics) patterns.push(/^(_ga|_gid|_gat)/);
+    if (!c.marketing) patterns.push(/^(_gcl|_fbp|_fbc)/);
+    if (!patterns.length) return;
+    var host = location.hostname;
+    var domains = ['', host, '.' + host, '.' + host.split('.').slice(-2).join('.')];
+    document.cookie.split(';').forEach(function (part) {
+      var name = part.split('=')[0].trim();
+      if (!patterns.some(function (p) { return p.test(name); })) return;
+      domains.forEach(function (d) {
+        document.cookie = name + '=; Max-Age=0; path=/' + (d ? '; domain=' + d : '');
+      });
+    });
+  }
+
+  function read() {
+    try {
+      var c = JSON.parse(localStorage.getItem(KEY) || 'null');
+      if (c && typeof c.ts === 'number' && Date.now() - c.ts < MAX_AGE) return c;
+    } catch (e) {}
+    return null;
+  }
+
+  var current = read();
+
+  window.gpConsent = {
+    get: function () { return current; },
+    set: function (choice) {
+      var prev = current;
+      current = { analytics: !!choice.analytics, marketing: !!choice.marketing, ts: Date.now() };
+      try { localStorage.setItem(KEY, JSON.stringify(current)); } catch (e) {}
+      var withdrawn =
+        prev && ((prev.analytics && !current.analytics) || (prev.marketing && !current.marketing));
+      // apply() first: denied consent stops gtag and the pixel writing cookies, then clears them.
+      apply(current);
+      if (withdrawn) {
+        // Scripts already running can't be unloaded: start clean. The next load clears again
+        // anything they wrote on the way out.
+        location.reload();
+      }
+    },
+    open: function () { document.dispatchEvent(new CustomEvent('gp:consent-open')); },
+  };
+
+  if (current) apply(current);
+</script>

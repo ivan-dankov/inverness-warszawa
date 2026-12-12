@@ -706,5 +706,20 @@
     },
     "footerHeading": "Райони та околиці",
     "serviceCrossLink": "Зону та час виїзду ми описали окремо для"
+  },
+  "cookies": {
+    "title": "Файли cookie",
+    "text": "За вашою згодою ми використовуємо Google Analytics і рекламні cookie Google та Meta (Facebook, Instagram). Вони показують нам, звідки приходять клієнти. Змінити рішення можна будь-коли внизу сторінки.",
+    "accept": "Прийняти всі",
+    "reject": "Відхилити",
+    "settings": "Налаштування",
+    "save": "Зберегти вибір",
+    "necessaryTitle": "Необхідні",
+    "necessaryText": "Запам'ятовують ваш вибір щодо cookie. Завжди увімкнені.",
+    "analyticsTitle": "Аналітичні",
+    "analyticsText": "Google Analytics: скільки людей відвідує сайт і що вони натискають.",
+    "marketingTitle": "Маркетингові",
+    "marketingText": "Google Ads і Meta Pixel: вимірюють ефективність реклами й дають змогу показувати її тим, хто вже був на сайті.",
+    "footerLink": "Налаштування cookie"
   }
 }

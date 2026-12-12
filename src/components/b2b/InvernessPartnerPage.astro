@@ -5,6 +5,9 @@
  * and does not use BaseLayout, the site header or the Booksy CTA.
  */
 import { Image } from 'astro:assets';
+import ConsentScripts from '../ConsentScripts.astro';
+import CookieBanner from '../CookieBanner.astro';
+import { t } from '../../lib/translations';
 import type { Locale } from '../../lib/seo';
 import { b2bCopy, b2bLocales, b2bPath } from '../../lib/b2b-copy';
 
@@ -168,20 +171,7 @@ const jsCopy = c.js;
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Unbounded:wght@500;600;700;800&display=swap" rel="stylesheet">
 <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
 <script type="application/ld+json" set:html={JSON.stringify(faqLd)} />
-<script is:inline>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  window.addEventListener('load', function () {
-    setTimeout(function () {
-      var s = document.createElement('script');
-      s.async = true;
-      s.src = 'https://www.googletagmanager.com/gtag/js?id=G-5XNL50H7LN';
-      document.head.appendChild(s);
-      gtag('js', new Date());
-      gtag('config', 'G-5XNL50H7LN');
-    }, 1000);
-  });
-</script>
+<ConsentScripts metaPixel={false} />
 <style is:global>
   :root{
     --navy:#0a2f5e;
@@ -741,7 +731,8 @@ const jsCopy = c.js;
 
     <div class="footer-note">
       {c.contact.footer}<br>
-      Ursynowska 10/1, 02-605 Warszawa · <a href={`/${locale}`}>gentlepiercing.pl</a>
+      Ursynowska 10/1, 02-605 Warszawa · <a href={`/${locale}`}>gentlepiercing.pl</a><br>
+      <a href="#" data-gpc-open>{t(locale, 'cookies.footerLink')}</a>
     </div>
   </div>
 </section>
@@ -887,5 +878,6 @@ const jsCopy = c.js;
     }
   });
 </script>
+<CookieBanner locale={locale} />
 </body>
 </html>

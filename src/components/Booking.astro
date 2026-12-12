@@ -194,12 +194,24 @@ const priceClass = onDark ? 'text-white' : 'text-primary';
           : null;
 
     const link = fromPath instanceof HTMLElement ? fromPath : fromTarget;
-    if (!(link instanceof HTMLElement) || typeof window.gtag !== 'function') return;
+    if (!(link instanceof HTMLElement)) return;
 
-    window.gtag('event', 'booking_click_code', {
-      button_location: link.dataset.bookingCta,
-      locale: link.dataset.bookingLocale,
-      booking_platform: 'booksy',
-    });
+    if (typeof window.gtag === 'function') {
+      window.gtag('event', 'booking_click_code', {
+        button_location: link.dataset.bookingCta,
+        locale: link.dataset.bookingLocale,
+        booking_platform: 'booksy',
+      });
+    }
+
+    // Meta Pixel: a click through to Booksy is the closest booking signal the site can see.
+    const fbq = (window as unknown as { fbq?: (...args: unknown[]) => void }).fbq;
+    if (typeof fbq === 'function') {
+      fbq('track', 'Schedule', {
+        content_name: link.dataset.bookingCta,
+        content_category: 'booksy',
+        locale: link.dataset.bookingLocale,
+      });
+    }
   });
 </script>
