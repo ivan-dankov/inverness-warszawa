@@ -16,7 +16,7 @@ export interface B2BCopy {
   title: string;
   description: string;
   topCta: string;
-  hero: { sub: string; h1Rest: string; text: string; cta: string; clientQ: string; clientLink: string; orbitAlt: string };
+  hero: { sub: string; h1: string; text: string; cta: string; clientQ: string; clientLink: string; orbitAlt: string };
   pillars: { h2: string; items: Array<{ title: string; text: string }> };
   system: {
     h2: string;
@@ -29,18 +29,8 @@ export interface B2BCopy {
     fdaLabel: string;
     docLabel: string;
   };
-  earrings: {
-    h2: string;
-    countLabel: string;
-    names: [string, string, string, string, string];
-    skuPrefix: string;
-    altPrefix: string;
-    moreTitle: string;
-    moreLink: string;
-  };
   training: { h2: string; imgAlt: string; items: Array<{ title: string; text: string }> };
   kit: { h2: string; imgAlt: string; items: Array<{ title: string; text: string }> };
-  clasp: { h2: string; lead: string; imgAlt: string; points: Array<{ title: string; text: string }> };
   partners: {
     h2: string;
     places: { mokotow: string; wola: string; ozarow: string };
@@ -56,11 +46,6 @@ export interface B2BCopy {
     name: string;
     phone: string;
     city: string;
-    salon: string;
-    optional: string;
-    salonHint: string;
-    message: string;
-    messagePlaceholder: string;
     consent: string;
     submit: string;
     submitNote: string;
@@ -92,12 +77,12 @@ const pl: B2BCopy = {
   title: 'Inverness MED: system przekłuwania uszu dla salonów',
   description:
     "Inverness MED w Twoim salonie: sterylne jednorazowe kasety, hipoalergiczne kolczyki, ponad 80 modeli, szkolenie teoretyczne i praktyczne. Cała Polska.",
-  topCta: 'Zapytaj o współpracę',
+  topCta: "Poznaj warunki",
   hero: {
     sub: 'Inverness MED Polska',
-    h1Rest: 'do przekłuwania uszu w Twoim salonie',
-    text: "Medyczny system przekłuwania uszu z USA, z którego korzystają salony w ponad 70 krajach. Każdy kolczyk jest w sterylnej, jednorazowej kasecie. Nadaje się dla dzieci i dorosłych.",
-    cta: 'Zapytaj o współpracę',
+    h1: "Dodaj przekłuwanie uszu do oferty swojego salonu",
+    text: "Medyczny system Inverness MED z USA, z którego korzystają salony w ponad 70 krajach. Sterylna jednorazowa kaseta przy każdym zabiegu. Szkolenie i zestaw startowy w pakiecie.",
+    cta: "Poznaj warunki współpracy",
     clientQ: 'Chcesz przekłuć uszy sobie lub dziecku?',
     clientLink: 'Przekłuwanie uszu w Warszawie',
     orbitAlt: "Kolczyki Inverness MED wokół systemu do przekłuwania uszu",
@@ -140,15 +125,6 @@ const pl: B2BCopy = {
     fdaLabel: "Certyfikat FDA (PDF)",
     docLabel: "Deklaracja zgodności (PDF)",
   },
-  earrings: {
-    h2: 'Kolczyki Inverness MED',
-    countLabel: 'modeli dla dzieci i dorosłych',
-    names: ['Jednorożec', 'Biedronka', 'Kwiatek kryształ i róż', 'Kwiatek szafirowy', 'Gwiazdka z kryształem'],
-    skuPrefix: 'art.',
-    altPrefix: 'Kolczyk Inverness MED',
-    moreTitle: 'i wiele innych modeli',
-    moreLink: 'zapytaj o katalog',
-  },
   training: {
     h2: "Szkolenie: od teorii do pierwszych zabiegów",
     imgAlt: "Szkolenie Inverness MED w salonie",
@@ -181,25 +157,6 @@ const pl: B2BCopy = {
       {
         title: "Indywidualne rabaty",
         text: "Rabat zależy od obrotów i wielkości zamówień. Nasi partnerzy już z niego korzystają.",
-      },
-    ],
-  },
-  clasp: {
-    h2: "Bezpieczne zapięcie Safety Back",
-    lead: "Opatentowane zapięcie Inverness MED. Kolczyk wygodnie nosi się w dzień i w nocy.",
-    imgAlt: "Kolczyk Inverness MED z zapięciem Safety Back",
-    points: [
-      {
-        title: "Zakrywa ostry koniec sztyftu",
-        text: "Nie kłuje w czasie snu ani na co dzień.",
-      },
-      {
-        title: "Nie ściska płatka",
-        text: "Między płatkiem a zapięciem zostaje trochę miejsca, więc ucho dobrze się goi.",
-      },
-      {
-        title: "Pewnie trzyma kolczyk",
-        text: "Zapięcie nie zsuwa się samo. Kolczyk zostaje na miejscu przez cały okres gojenia.",
       },
     ],
   },
@@ -240,6 +197,14 @@ const pl: B2BCopy = {
           label: "Studio Gentle Piercing",
         },
       },
+      {
+        q: "Ile kosztuje zestaw startowy i jakie są rabaty?",
+        a: "Cenę zestawu podajemy podczas rozmowy, bo zależy od jego zawartości. Rabaty zależą od obrotów i wielkości zamówień.",
+      },
+      {
+        q: "Co dzieje się po wysłaniu formularza?",
+        a: "Oddzwaniamy w ciągu jednego dnia roboczego, opowiadamy o warunkach i odpowiadamy na pytania. Rozmowa do niczego nie zobowiązuje.",
+      },
     ],
   },
   contact: {
@@ -250,15 +215,10 @@ const pl: B2BCopy = {
     name: 'Imię',
     phone: 'Telefon',
     city: 'Miasto',
-    salon: 'Nazwa salonu',
-    optional: '(opcjonalnie)',
-    salonHint: 'Jeśli dopiero planujesz salon, zostaw puste.',
-    message: 'Wiadomość',
-    messagePlaceholder: 'Np. czy wykonujecie już przekłuwanie uszu i jaką metodą',
     consent:
       'Zgadzam się na kontakt. Dane wykorzystamy tylko do odpowiedzi na Twoje zapytanie.',
     submit: 'Poznaj warunki',
-    submitNote: 'Bez zobowiązań. Oddzwonimy i odpowiemy na pytania.',
+    submitNote: "Bez zobowiązań. Oddzwonimy w ciągu jednego dnia roboczego.",
     sending: 'Wysyłanie…',
     okTitle: 'Dziękujemy!',
     okText: 'Odezwiemy się w ciągu jednego dnia roboczego.',
@@ -291,12 +251,12 @@ const ru: B2BCopy = {
   title: 'Inverness MED: система прокола ушей для салонов в Польше',
   description:
     "Inverness MED в вашем салоне: стерильные одноразовые кассеты, гипоаллергенные серьги, 80+ моделей, теоретическое и практическое обучение. Вся Польша.",
-  topCta: 'Сотрудничество',
+  topCta: "Узнать условия",
   hero: {
     sub: 'Inverness MED Польша',
-    h1Rest: 'для прокола ушей в вашем салоне',
-    text: "Медицинская система прокола ушей из США. Ей пользуются салоны в более чем 70 странах. Каждая серьга в стерильной одноразовой кассете. Подходит детям и взрослым.",
-    cta: 'Обсудить сотрудничество',
+    h1: "Добавьте прокол ушей в услуги вашего салона",
+    text: "Медицинская система Inverness MED из США. Ей пользуются салоны в более чем 70 странах. Стерильная одноразовая кассета при каждой процедуре. Обучение и стартовый набор в комплекте.",
+    cta: "Узнать условия сотрудничества",
     clientQ: 'Хотите проколоть уши себе или ребёнку?',
     clientLink: 'Прокол ушей в Варшаве',
     orbitAlt: "Серьги Inverness MED вокруг системы для прокола ушей",
@@ -339,15 +299,6 @@ const ru: B2BCopy = {
     fdaLabel: "Сертификат FDA (PDF)",
     docLabel: "Декларация соответствия (PDF)",
   },
-  earrings: {
-    h2: 'Серьги Inverness MED',
-    countLabel: 'моделей для детей и взрослых',
-    names: ['Единорог', 'Божья коровка', 'Цветок кристалл и роза', 'Сапфировый цветок', 'Звёздочка с кристаллом'],
-    skuPrefix: 'арт.',
-    altPrefix: 'Серьга Inverness MED',
-    moreTitle: 'и много других моделей',
-    moreLink: 'запросить каталог',
-  },
   training: {
     h2: "Обучение: от теории до первых процедур",
     imgAlt: "Обучение Inverness MED в салоне",
@@ -380,25 +331,6 @@ const ru: B2BCopy = {
       {
         title: "Индивидуальные скидки",
         text: "Скидка зависит от оборота и объёма закупок. Наши партнёры уже ей пользуются.",
-      },
-    ],
-  },
-  clasp: {
-    h2: "Безопасная застёжка Safety Back",
-    lead: "Запатентованная застёжка Inverness MED. Серьгу удобно носить и днём, и ночью.",
-    imgAlt: "Серьга Inverness MED с застёжкой Safety Back",
-    points: [
-      {
-        title: "Закрывает острый кончик штифта",
-        text: "Не колет ни во сне, ни днём.",
-      },
-      {
-        title: "Не сжимает мочку",
-        text: "Между мочкой и застёжкой остаётся немного места, и ухо хорошо заживает.",
-      },
-      {
-        title: "Надёжно держит серьгу",
-        text: "Застёжка сама не соскальзывает. Серьга остаётся на месте весь период заживления.",
       },
     ],
   },
@@ -439,6 +371,14 @@ const ru: B2BCopy = {
           label: "Студия Gentle Piercing",
         },
       },
+      {
+        q: "Сколько стоит стартовый набор и какие скидки?",
+        a: "Цену набора называем в разговоре, потому что она зависит от комплектации. Скидки зависят от оборота и размера заказов.",
+      },
+      {
+        q: "Что происходит после отправки формы?",
+        a: "Мы перезваниваем в течение одного рабочего дня, рассказываем об условиях и отвечаем на вопросы. Разговор ни к чему не обязывает.",
+      },
     ],
   },
   contact: {
@@ -449,15 +389,10 @@ const ru: B2BCopy = {
     name: 'Имя',
     phone: 'Телефон',
     city: 'Город',
-    salon: 'Название салона',
-    optional: '(необязательно)',
-    salonHint: 'Если салон только в планах, оставьте поле пустым.',
-    message: 'Сообщение',
-    messagePlaceholder: 'Например, делаете ли вы уже проколы и каким методом',
     consent:
       'Я согласен(на) на связь. Данные используются только для ответа на ваш запрос.',
     submit: 'Узнать условия',
-    submitNote: 'Ни к чему не обязывает. Перезвоним и ответим на вопросы.',
+    submitNote: "Ни к чему не обязывает. Перезвоним в течение одного рабочего дня.",
     sending: 'Отправляем…',
     okTitle: 'Спасибо!',
     okText: 'Мы свяжемся с вами в течение одного рабочего дня.',
@@ -490,12 +425,12 @@ const uk: B2BCopy = {
   title: 'Inverness MED: система проколювання вух для салонів у Польщі',
   description:
     "Inverness MED у вашому салоні: стерильні одноразові касети, гіпоалергенні сережки, понад 80 моделей, теоретичне й практичне навчання. Варшава та вся Польща.",
-  topCta: 'Співпраця',
+  topCta: "Дізнатися умови",
   hero: {
     sub: 'Inverness MED Польща',
-    h1Rest: 'для проколювання вух у вашому салоні',
-    text: "Медична система проколювання вух зі США. Нею користуються салони у понад 70 країнах. Кожна сережка в стерильній одноразовій касеті. Підходить дітям і дорослим.",
-    cta: 'Обговорити співпрацю',
+    h1: "Додайте проколювання вух до послуг вашого салону",
+    text: "Медична система Inverness MED із США. Нею користуються салони в понад 70 країнах. Стерильна одноразова касета під час кожної процедури. Навчання й стартовий набір у комплекті.",
+    cta: "Дізнатися умови співпраці",
     clientQ: 'Хочете проколоти вуха собі чи дитині?',
     clientLink: 'Прокол вух у Варшаві',
     orbitAlt: "Сережки Inverness MED навколо системи для проколювання вух",
@@ -538,15 +473,6 @@ const uk: B2BCopy = {
     fdaLabel: "Сертифікат FDA (PDF)",
     docLabel: "Декларація відповідності (PDF)",
   },
-  earrings: {
-    h2: 'Сережки Inverness MED',
-    countLabel: 'моделей для дітей і дорослих',
-    names: ['Єдиноріг', 'Сонечко', 'Квітка кришталь і троянда', 'Сапфірова квітка', 'Зірочка з кристалом'],
-    skuPrefix: 'арт.',
-    altPrefix: 'Сережка Inverness MED',
-    moreTitle: 'і багато інших моделей',
-    moreLink: 'запитати каталог',
-  },
   training: {
     h2: "Навчання: від теорії до перших процедур",
     imgAlt: "Навчання Inverness MED у салоні",
@@ -579,25 +505,6 @@ const uk: B2BCopy = {
       {
         title: "Індивідуальні знижки",
         text: "Знижка залежить від обороту та обсягу закупівель. Наші партнери вже нею користуються.",
-      },
-    ],
-  },
-  clasp: {
-    h2: "Безпечна застібка Safety Back",
-    lead: "Запатентована застібка Inverness MED. Сережку зручно носити і вдень, і вночі.",
-    imgAlt: "Сережка Inverness MED із застібкою Safety Back",
-    points: [
-      {
-        title: "Закриває гострий кінчик штифта",
-        text: "Не коле ні уві сні, ні вдень.",
-      },
-      {
-        title: "Не стискає мочку",
-        text: "Між мочкою та застібкою лишається трохи місця, і вухо добре загоюється.",
-      },
-      {
-        title: "Надійно тримає сережку",
-        text: "Застібка сама не зісковзує. Сережка залишається на місці весь період загоєння.",
       },
     ],
   },
@@ -638,6 +545,14 @@ const uk: B2BCopy = {
           label: "Студія Gentle Piercing",
         },
       },
+      {
+        q: "Скільки коштує стартовий набір і які знижки?",
+        a: "Ціну набору називаємо в розмові, бо вона залежить від комплектації. Знижки залежать від обороту й розміру замовлень.",
+      },
+      {
+        q: "Що відбувається після надсилання форми?",
+        a: "Ми передзвонюємо протягом одного робочого дня, розповідаємо про умови й відповідаємо на запитання. Розмова ні до чого не зобов’язує.",
+      },
     ],
   },
   contact: {
@@ -648,15 +563,10 @@ const uk: B2BCopy = {
     name: 'Ім’я',
     phone: 'Телефон',
     city: 'Місто',
-    salon: 'Назва салону',
-    optional: '(необов’язково)',
-    salonHint: 'Якщо салон лише в планах, залиште поле порожнім.',
-    message: 'Повідомлення',
-    messagePlaceholder: 'Наприклад, чи робите ви вже проколи і яким методом',
     consent:
       'Я погоджуюся на зв’язок. Дані використовуються лише для відповіді на ваш запит.',
     submit: 'Дізнатися умови',
-    submitNote: 'Ні до чого не зобов’язує. Передзвонимо й відповімо на запитання.',
+    submitNote: "Ні до чого не зобов’язує. Передзвонимо протягом одного робочого дня.",
     sending: 'Надсилаємо…',
     okTitle: 'Дякуємо!',
     okText: 'Ми зв’яжемося з вами протягом одного робочого дня.',
@@ -689,12 +599,12 @@ const en: B2BCopy = {
   title: 'Inverness MED: ear piercing system for salons in Poland',
   description:
     "Inverness MED in your salon: sterile single-use cassettes, hypoallergenic earrings, 80+ models, theory and hands-on training. Warsaw and all of Poland.",
-  topCta: 'Partner with us',
+  topCta: "See terms",
   hero: {
     sub: 'Inverness MED Poland',
-    h1Rest: 'ear piercing in your salon',
-    text: "A medical ear piercing system from the USA, used by salons in more than 70 countries. Every earring comes in a sterile, single-use cassette. Suitable for children and adults.",
-    cta: 'Ask about partnership',
+    h1: "Add ear piercing to your salon's services",
+    text: "The Inverness MED medical system from the USA, used by salons in more than 70 countries. A sterile single-use cassette for every procedure. Training and a starter kit included.",
+    cta: "See partnership terms",
     clientQ: 'Want your or your child\'s ears pierced?',
     clientLink: 'Ear piercing in Warsaw',
     orbitAlt: "Inverness MED earrings around the ear piercing system",
@@ -737,15 +647,6 @@ const en: B2BCopy = {
     fdaLabel: "FDA certificate (PDF)",
     docLabel: "Declaration of conformity (PDF)",
   },
-  earrings: {
-    h2: 'Inverness MED earrings',
-    countLabel: 'models for children and adults',
-    names: ['Unicorn', 'Ladybug', 'Crystal & Rose Flower', 'Sapphire Flower', 'Star with Crystal'],
-    skuPrefix: 'SKU',
-    altPrefix: 'Inverness MED earring',
-    moreTitle: 'and many more models',
-    moreLink: 'ask for the catalogue',
-  },
   training: {
     h2: "Training: from theory to your first procedures",
     imgAlt: "Inverness MED training in a salon",
@@ -778,25 +679,6 @@ const en: B2BCopy = {
       {
         title: "Individual discounts",
         text: "The discount depends on your turnover and order volume. Our partners already get it.",
-      },
-    ],
-  },
-  clasp: {
-    h2: "The safe Safety Back clasp",
-    lead: "The patented Inverness MED clasp. The earring is comfortable to wear day and night.",
-    imgAlt: "Inverness MED earring with a Safety Back clasp",
-    points: [
-      {
-        title: "Covers the sharp tip of the post",
-        text: "It does not scratch, at night or during the day.",
-      },
-      {
-        title: "Does not squeeze the lobe",
-        text: "There is a little space between the lobe and the clasp, so the ear heals well.",
-      },
-      {
-        title: "Holds the earring securely",
-        text: "The clasp does not slip off on its own. The earring stays in place while the ear heals.",
       },
     ],
   },
@@ -837,6 +719,14 @@ const en: B2BCopy = {
           label: "Gentle Piercing studio",
         },
       },
+      {
+        q: "How much is the starter kit and what discounts are there?",
+        a: "We give the kit price on the phone because it depends on what is in it. Discounts depend on turnover and order size.",
+      },
+      {
+        q: "What happens after I send the form?",
+        a: "We call back within one business day, explain the terms and answer your questions. The call does not commit you to anything.",
+      },
     ],
   },
   contact: {
@@ -847,15 +737,10 @@ const en: B2BCopy = {
     name: 'Name',
     phone: 'Phone',
     city: 'City',
-    salon: 'Salon name',
-    optional: '(optional)',
-    salonHint: 'If you are still planning your salon, leave this empty.',
-    message: 'Message',
-    messagePlaceholder: 'For example, whether you already do ear piercing and with what method',
     consent:
       'I agree to be contacted. My details are used only to reply to my enquiry.',
     submit: 'Get the details',
-    submitNote: 'No obligation. We will call back and answer your questions.',
+    submitNote: "No obligation. We will call back within one business day.",
     sending: 'Sending…',
     okTitle: 'Thank you!',
     okText: 'We will get back to you within one business day.',

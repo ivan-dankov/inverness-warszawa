@@ -13,6 +13,7 @@ import { b2bCopy, b2bLocales, b2bPath } from '../../lib/b2b-copy';
 
 import invernessSystem from '../../assets/inverness-system.png';
 import starterKit from '../../assets/hero/hero-1.jpg';
+import certDoc from '../../assets/b2b/cert-Declaration-of-Conformity.jpg';
 import kseniya from '../../assets/b2b/kseniya.jpg';
 
 // Phosphor Icons, duotone weight (@phosphor-icons/core 2.1.1, MIT).
@@ -24,7 +25,6 @@ import icBookOpenText from '../../assets/icons/phosphor/book-open-text.svg?raw';
 import icTarget from '../../assets/icons/phosphor/target.svg?raw';
 import icChatsCircle from '../../assets/icons/phosphor/chats-circle.svg?raw';
 import icNewTab from '../../assets/icons/phosphor/arrow-square-out.svg?raw';
-import icArrowRight from '../../assets/icons/phosphor/arrow-right.svg?raw';
 
 // Partner logos and photos come from each salon's public Booksy profile.
 import pGentle from '../../assets/b2b/partners/gentle-piercing-logo.jpg';
@@ -32,21 +32,6 @@ import pCute from '../../assets/b2b/partners/cute-piercing-logo.jpg';
 import pSoul from '../../assets/b2b/partners/soul-barbershop.jpg';
 import pKido from '../../assets/b2b/partners/kido.jpg';
 
-// Earring codes follow the product catalogue in the Gentle Piercing CRM.
-import eK010c from '../../assets/earrings/K010c-A.jpg';
-import e187c from '../../assets/earrings/187c-A.jpg';
-import e120 from '../../assets/earrings/120-A.jpg';
-import e24c1 from '../../assets/earrings/24c1-A.jpg';
-import e40 from '../../assets/earrings/40-A.jpg';
-import e116 from '../../assets/earrings/116-A.jpg';
-import e122c from '../../assets/earrings/122c-A.jpg';
-import e805 from '../../assets/earrings/805-A.jpg';
-import e60 from '../../assets/earrings/60-A.jpg';
-import e17 from '../../assets/earrings/17-A.jpg';
-// Safety Back carousel: one close-up per point, cut from the same product photo.
-import claspTip from '../../assets/b2b/clasp-tip.jpg';
-import claspGap from '../../assets/b2b/clasp-gap.jpg';
-import claspHold from '../../assets/b2b/clasp-hold.jpg';
 import trainingPhoto from '../../assets/b2b/training.webp';
 
 interface Props {
@@ -64,40 +49,30 @@ const hreflang: Record<Locale, string> = { pl: 'pl-PL', uk: 'uk-UA', ru: 'ru-RU'
 const langLabel: Record<Locale, string> = { pl: 'PL', uk: 'UA', ru: 'RU', en: 'EN' };
 
 const pillarIcons = [icShieldCheck, icDiamond, icFeather, icSealCheck];
-const claspSlides = [claspTip, claspGap, claspHold];
 const trainingIcons = [icBookOpenText, icTarget, icChatsCircle];
 
-// Hero orbit: eight earrings, four per ring, inner ones between the outer ones.
-// Angles, radii and sizes are nudged off the grid so it stays balanced without
-// reading as a rigid cross.
-// a = angle in degrees (0 = right, 90 = bottom), r = distance from centre, size = % of box.
-const orbit = [
-  { src: eK010c, a: 250, r: 42, size: 17 },
-  { src: e120, a: 340, r: 41, size: 13 },
-  { src: e187c, a: 75, r: 42, size: 16 },
-  { src: e116, a: 160, r: 40, size: 13 },
-  { src: e24c1, a: 300, r: 29, size: 11 },
-  { src: e40, a: 30, r: 31, size: 14 },
-  { src: e60, a: 125, r: 29, size: 11 },
-  { src: e122c, a: 205, r: 30, size: 13 },
-].map((o) => ({ ...o, x: 50 + o.r * Math.cos((o.a * Math.PI) / 180), y: 50 + o.r * Math.sin((o.a * Math.PI) / 180) }));
-const moreThumbs = [e122c, e17, e805, e60];
-
-const earringImages = [
-  { src: eK010c, sku: 'K010C' },
-  { src: e187c, sku: '187C' },
-  { src: e120, sku: '120' },
-  { src: e116, sku: '116' },
-  { src: e24c1, sku: '24C1' },
-];
-const earrings = earringImages.map((e, i) => ({ ...e, name: c.earrings.names[i] }));
-
+const mapsUrl = (q: string) => `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(q)}`;
 const partners = [
-  { name: 'Gentle Piercing', place: c.partners.places.mokotow, href: `/${locale}`, photo: pGentle, pos: '50% 50%' },
-  { name: 'Cute Piercing', place: c.partners.places.wola, photo: pCute, pos: '50% 50%' },
-  { name: 'Soul Barbershop', place: c.partners.places.ozarow, photo: pSoul, pos: '50% 50%' },
-  { name: 'KIDO Family Beauty Space', place: c.partners.places.mokotow, photo: pKido, pos: '100% 50%' },
+  { name: 'Gentle Piercing', place: c.partners.places.mokotow, maps: mapsUrl('Gentle Piercing Ursynowska 10/1 Warszawa'), photo: pGentle, pos: '50% 50%' },
+  { name: 'Cute Piercing', place: c.partners.places.wola, maps: mapsUrl('Cute Piercing Jana Kazimierza 49 Warszawa'), photo: pCute, pos: '50% 50%' },
+  { name: 'Soul Barbershop', place: c.partners.places.ozarow, maps: mapsUrl('Soul Barbershop Ożarów Mazowiecki'), photo: pSoul, pos: '50% 50%' },
+  { name: 'KIDO Family Beauty Space', place: c.partners.places.mokotow, maps: mapsUrl('KIDO Family Beauty Space Warszawa'), photo: pKido, pos: '100% 50%' },
 ];
+
+// ?city=lodz in the ad URL pre-fills the city field. Only whitelisted slugs are accepted.
+const cityNames: Record<string, Record<Locale, string>> = {
+  lodz: { pl: 'Łódź', uk: 'Лодзь', ru: 'Лодзь', en: 'Łódź' },
+  bydgoszcz: { pl: 'Bydgoszcz', uk: 'Бидгощ', ru: 'Быдгощ', en: 'Bydgoszcz' },
+  lublin: { pl: 'Lublin', uk: 'Люблін', ru: 'Люблин', en: 'Lublin' },
+  bialystok: { pl: 'Białystok', uk: 'Білосток', ru: 'Белосток', en: 'Białystok' },
+  szczecin: { pl: 'Szczecin', uk: 'Щецин', ru: 'Щецин', en: 'Szczecin' },
+  katowice: { pl: 'Katowice', uk: 'Катовіце', ru: 'Катовице', en: 'Katowice' },
+  poznan: { pl: 'Poznań', uk: 'Познань', ru: 'Познань', en: 'Poznań' },
+  krakow: { pl: 'Kraków', uk: 'Краків', ru: 'Краков', en: 'Kraków' },
+  wroclaw: { pl: 'Wrocław', uk: 'Вроцлав', ru: 'Вроцлав', en: 'Wrocław' },
+  gdansk: { pl: 'Gdańsk', uk: 'Гданськ', ru: 'Гданьск', en: 'Gdańsk' },
+};
+const cityMap = Object.fromEntries(Object.entries(cityNames).map(([k, v]) => [k, v[locale]]));
 
 const whatsapp = 'https://wa.me/48573818260';
 // FormSubmit AJAX endpoint; after activation it can be swapped for the random alias FormSubmit e-mails.
@@ -238,17 +213,11 @@ const jsCopy = c.js;
     color:#fff;padding:54px 0 64px;overflow:hidden;
   }
   .hero .wrap{position:relative}
-  .hero h1{font-family:'Unbounded',sans-serif;font-weight:700;font-size:34px;line-height:1.08;letter-spacing:-.02em;margin-bottom:8px}
-  .hero h1 .em{color:#7db4f5}
+  .hero h1{font-family:'Unbounded',sans-serif;font-weight:700;font-size:34px;line-height:1.08;letter-spacing:-.02em;margin-bottom:18px}
   .hero .sub{font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#9ec5f5;margin-bottom:20px}
   .hero p{color:#cfe0f5;font-size:16px;max-width:30em;margin-bottom:30px}
   .hero-cta{display:flex;gap:12px;flex-wrap:wrap}
-  .hero p.hero-alt{margin:18px 0 0;font-size:14px;line-height:1.5;color:#9ec5f5}
-  .hero-alt a{display:inline-flex;align-items:center;gap:6px;color:#fff;font-weight:700;text-decoration:underline;text-decoration-color:rgba(255,255,255,.35);text-underline-offset:3px}
-  .hero-alt a:hover{text-decoration-color:#fff}
-  .hero-alt a span{display:flex;transition:transform .3s cubic-bezier(.16,1,.3,1)}
-  .hero-alt a:hover span{transform:translateX(2px)}
-  .hero-alt svg{width:14px;height:14px}
+  .hero-photo{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:var(--radius);margin-top:34px;box-shadow:0 24px 50px -24px rgba(0,0,0,.6)}
   .btn{display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:15px;text-decoration:none;padding:14px 22px;border-radius:999px;transition:transform .2s,box-shadow .2s;border:0;cursor:pointer;font-family:inherit}
   .btn:active{transform:scale(.97)}
   .btn-gold{background:linear-gradient(135deg,#f56aa0,#e6437f);color:#fff;box-shadow:0 14px 30px -12px rgba(230,67,127,.65)}
@@ -258,15 +227,6 @@ const jsCopy = c.js;
   .hero-strip .hs b{font-family:'Unbounded',sans-serif;font-size:20px;color:#fff}
   .hero-strip .hs span{font-size:12px;line-height:1.35;color:#9ec5f5}
 
-  /* ---------- hero orbit ---------- */
-  .orbit{position:relative;width:100%;max-width:420px;aspect-ratio:1/1;margin:38px auto 0}
-  .ring{position:absolute;border:1px solid rgba(255,255,255,.18);border-radius:50%}
-  .ring-in{inset:20%}
-  .ring-out{inset:8%;border-color:rgba(245,106,160,.35)}
-  .orbit-core{position:absolute;inset:30%;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 20px 50px -18px rgba(0,0,0,.55)}
-  .orbit-core img{display:block;width:90%;height:auto}
-  .gem{position:absolute;aspect-ratio:1/1;transform:translate(-50%,-50%);border-radius:50%;background:#fff;overflow:hidden;display:flex;align-items:center;justify-content:center;box-shadow:0 12px 26px -12px rgba(0,0,0,.6)}
-  .gem img{display:block;width:74%;height:74%;object-fit:contain}
 
   /* ---------- pillars ---------- */
   .plist{display:flex;flex-direction:column;gap:24px;margin-top:26px}
@@ -290,20 +250,13 @@ const jsCopy = c.js;
   .docs a{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:700;color:var(--navy);background:var(--blue-soft);padding:6px 12px;border-radius:999px;text-decoration:none}
   .docs a span{display:flex}
   .docs a svg{width:14px;height:14px;color:var(--blue)}
+  .cert-prev{display:block;margin-top:18px;border:1px solid var(--line);border-radius:12px;overflow:hidden;max-width:260px;box-shadow:var(--shadow-sm)}
+  .cert-prev img{display:block;width:100%;height:auto}
+  .mid-cta{text-align:center}
+  .mid-cta p{color:var(--muted);font-size:15px;margin-bottom:18px}
 
-  /* ---------- earrings ---------- */
-  .count-pill{display:inline-flex;align-items:center;gap:10px;background:var(--white);border:1px solid var(--line);border-radius:999px;padding:10px 18px;box-shadow:var(--shadow-sm);margin-bottom:8px}
-  .count-pill b{font-family:'Unbounded',sans-serif;font-size:22px;color:var(--navy)}
-  .count-pill span{font-size:13px;color:var(--muted)}
-  .sku-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:18px 0 24px}
-  .sku{display:flex;align-items:center;gap:10px;background:var(--white);border:1px solid var(--line);border-radius:14px;padding:8px 10px 8px 8px;box-shadow:var(--shadow-sm);min-width:0}
-  .sku img{display:block;width:84px;height:84px;flex-shrink:0;object-fit:contain;border-radius:10px}
-  .sku .si{display:flex;flex-direction:column;gap:2px;min-width:0}
-  .sku b{font-size:15.5px;font-weight:800;line-height:1.2;color:var(--navy)}
-  .sku small{font-size:11.5px;font-weight:700;letter-spacing:.06em;color:var(--blue)}
   .person .av{overflow:hidden;padding:0}
   .person .av img{display:block;width:100%;height:100%;object-fit:cover}
-  .salon-hint{font-size:12px;color:#9ec5f5}
 
   /* ---------- training ---------- */
   .training{background:var(--navy);color:#fff}
@@ -320,20 +273,6 @@ const jsCopy = c.js;
   .ticon svg{width:26px;height:26px;color:#fff}
   .titem b{font-size:14.5px;font-weight:700;line-height:1.3;color:#e6eefb}
 
-  /* ---------- clasp ---------- */
-  .ccar{margin-top:22px}
-  .ctrack{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0 20px;margin:-8px -20px -12px;padding:8px 20px 28px;scrollbar-width:none;overscroll-behavior-x:contain}
-  .ctrack::-webkit-scrollbar{display:none}
-  .ctrack:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
-  .cslide{flex:0 0 86%;scroll-snap-align:start;margin:0;background:#fff;border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow-sm)}
-  .cslide img{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover}
-  .cslide figcaption{padding:16px 18px 20px}
-  .cslide h3{font-family:'Unbounded',sans-serif;font-weight:700;font-size:16.5px;line-height:1.25;color:var(--gold);margin-bottom:6px}
-  .cslide p{font-size:14.5px;color:var(--muted)}
-  .cdots{display:flex;justify-content:center;gap:2px;margin-top:12px}
-  .cdots button{width:28px;height:24px;padding:0;border:0;background:none;cursor:pointer;display:flex;align-items:center;justify-content:center}
-  .cdots button::before{content:"";width:8px;height:8px;border-radius:999px;background:#c9d6e8;transition:width .3s cubic-bezier(.16,1,.3,1),background .3s}
-  .cdots button[aria-current="true"]::before{width:22px;background:var(--gold)}
 
   /* ---------- partner benefits ---------- */
   .klist{list-style:none;display:flex;flex-direction:column;gap:20px;margin-top:22px}
@@ -349,14 +288,13 @@ const jsCopy = c.js;
   .partner .ptxt{display:flex;flex-direction:column;gap:3px;min-width:0}
   .partner b{font-family:'Unbounded',sans-serif;font-weight:700;font-size:15px;line-height:1.2;color:var(--navy)}
   .partner span{font-size:12.5px;color:var(--muted)}
-  a.partner:hover b{color:var(--blue)}
+  .partner b a{color:inherit;text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:4px;text-decoration-color:rgba(10,47,94,.35)}
+  .partner b a:hover{color:var(--blue);text-decoration-color:currentColor}
+  .partners-list{display:flex;flex-direction:column;gap:12px}
+  .partners-list .partner:last-child{-webkit-mask-image:linear-gradient(to bottom,#000 0%,rgba(0,0,0,.08) 100%);mask-image:linear-gradient(to bottom,#000 0%,rgba(0,0,0,.08) 100%)}
   .partner-you{border-style:dashed;border-color:#f3a9c6;background:var(--gold-soft);box-shadow:none}
   .pplus{width:60px;height:60px;flex-shrink:0;border-radius:12px;background:linear-gradient(135deg,#f56aa0,#e6437f);color:#fff;display:flex;align-items:center;justify-content:center;font-family:'Unbounded',sans-serif;font-weight:700;font-size:28px}
   .partner-you .ptxt span{color:var(--gold);font-weight:700}
-  .sku-more{text-decoration:none;color:inherit;background:var(--blue-soft);border-color:#cfe0f7;box-shadow:none}
-  .more-badge{width:84px;height:84px;flex-shrink:0;border-radius:10px;background:var(--white);display:grid;grid-template-columns:1fr 1fr;gap:2px;padding:4px}
-  .sku .more-badge img{display:block;width:37px;height:37px;object-fit:contain;border-radius:6px}
-  a.sku-more:hover b{color:var(--blue)}
 
   /* ---------- faq ---------- */
   .faq{display:flex;flex-direction:column;gap:12px;margin-top:24px}
@@ -423,16 +361,10 @@ const jsCopy = c.js;
   .langs a{font-size:12px;font-weight:700;letter-spacing:.08em;color:#9ec5f5;text-decoration:none;padding:6px 10px;border-radius:999px;border:1px solid rgba(255,255,255,.16)}
   .langs a[aria-current="page"]{background:rgba(255,255,255,.12);color:#fff}
 
-  @media(max-width:480px){
-    .sku{flex-direction:column;align-items:flex-start;gap:8px;padding:10px 12px 14px}
-    .sku b{font-size:15px}
-  }
-
   @media(max-width:380px){
     .hero h1{font-size:29px}
     .row2{grid-template-columns:1fr}
     .partner b{font-size:14px}
-    .sku-grid{gap:8px}
     .topbar a.tcta{padding:9px 12px;font-size:12.5px}
     .logo{font-size:16px}
   }
@@ -452,29 +384,42 @@ const jsCopy = c.js;
 <header class="hero" id="top">
   <div class="wrap">
     <div class="sub">{c.hero.sub}</div>
-    <h1><span class="em">Inverness MED</span> {c.hero.h1Rest}</h1>
+    <h1>{c.hero.h1}</h1>
     <p>{c.hero.text}</p>
     <div class="hero-cta">
       <a class="btn btn-gold" href="#kontakt">{c.hero.cta}</a>
     </div>
-    <p class="hero-alt">
-      {c.hero.clientQ}
-      <a href={`/${locale}`} data-consumer>{c.hero.clientLink}<span set:html={icon(icArrowRight)} /></a>
-    </p>
-    <div class="orbit" role="img" aria-label={c.hero.orbitAlt}>
-      <span class="ring ring-in" aria-hidden="true"></span>
-      <span class="ring ring-out" aria-hidden="true"></span>
-      <div class="orbit-core" aria-hidden="true">
-        <Image src={invernessSystem} alt="" widths={[320, 480]} sizes="160px" loading="eager" />
-      </div>
-      {orbit.map((o) => (
-        <span class="gem" style={`left:${o.x.toFixed(2)}%;top:${o.y.toFixed(2)}%;width:${o.size}%`} aria-hidden="true">
-          <Image src={o.src} alt="" widths={[96, 160]} sizes="64px" loading="eager" />
-        </span>
-      ))}
-    </div>
+    <Image src={starterKit} alt={c.kit.imgAlt} widths={[480, 960]} sizes="(min-width: 600px) 520px, 100vw" loading="eager" class="hero-photo" />
   </div>
 </header>
+
+<!-- PARTNERS -->
+<section class="s-gray">
+  <div class="wrap">
+    <h2 class="sec reveal">{c.partners.h2}</h2>
+    <div class="partners">
+      <div class="partners-list">
+      {partners.map((p) => (
+        <div class="partner reveal">
+          <Image
+            class="pimg"
+            src={p.photo}
+            alt={`${p.name}, ${p.place}`}
+            widths={[120, 180]}
+            sizes="60px"
+            style={`object-position:${p.pos}`}
+          />
+          <div class="ptxt"><b><a href={p.maps} target="_blank" rel="noopener">{p.name}</a></b><span>{p.place}</span></div>
+        </div>
+      ))}
+      </div>
+      <a class="partner partner-you reveal" href="#kontakt">
+        <div class="pplus" aria-hidden="true">+</div>
+        <div class="ptxt"><b>{c.partners.youTitle}</b><span>{c.partners.youText}</span></div>
+      </a>
+    </div>
+  </div>
+</section>
 
 <!-- PILLARS -->
 <section class="s-white">
@@ -509,60 +454,10 @@ const jsCopy = c.js;
         {c.system.list.map((item) => <li><span class="ck" set:html={check} />{item}</li>)}
       </ul>
       <div class="material">{c.system.materialBefore} <b>{c.system.materialGold}</b>.</div>
+      <a class="cert-prev" href="/certificates/Declaration-of-Conformity.pdf" target="_blank" rel="noopener"><Image src={certDoc} alt={c.system.docLabel} widths={[400, 700]} sizes="260px" /></a>
       <div class="docs">
         <a href="/certificates/FDA-Certificate.pdf" target="_blank" rel="noopener">{c.system.fdaLabel}<span set:html={icon(icNewTab)} /></a>
         <a href="/certificates/Declaration-of-Conformity.pdf" target="_blank" rel="noopener">{c.system.docLabel}<span set:html={icon(icNewTab)} /></a>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- EARRINGS -->
-<section class="s-white">
-  <div class="wrap">
-    <h2 class="sec reveal">{c.earrings.h2}</h2>
-    <div class="count-pill reveal"><b>80+</b><span>{c.earrings.countLabel}</span></div>
-    <div class="sku-grid reveal">
-      {earrings.map(({ src, sku, name }) => (
-        <div class="sku">
-          <Image src={src} alt={`${c.earrings.altPrefix} ${name}, ${c.earrings.skuPrefix} ${sku}`} widths={[160, 240]} sizes="80px" />
-          <div class="si">
-            <b>{name}</b>
-            <small>{c.earrings.skuPrefix} {sku}</small>
-          </div>
-        </div>
-      ))}
-      <a class="sku sku-more" href="#kontakt">
-        <span class="more-badge" aria-hidden="true">
-          {moreThumbs.map((t) => <Image src={t} alt="" widths={[72]} sizes="34px" />)}
-        </span>
-        <div class="si">
-          <b>{c.earrings.moreTitle}</b>
-          <small>{c.earrings.moreLink}</small>
-        </div>
-      </a>
-    </div>
-  </div>
-</section>
-
-<!-- CLASP -->
-<section class="clasp s-gray">
-  <div class="wrap">
-    <h2 class="sec reveal">{c.clasp.h2}</h2>
-    <p class="lead reveal">{c.clasp.lead}</p>
-    <div class="ccar reveal" data-carousel>
-      <div class="ctrack" role="region" aria-label={c.clasp.h2} tabindex="0">
-        {c.clasp.points.map((p, i) => (
-          <figure class="cslide" aria-label={`${i + 1} / ${c.clasp.points.length}`}>
-            <Image src={claspSlides[i]} alt={`${c.clasp.imgAlt}: ${p.title}`} widths={[480, 960]} sizes="(min-width: 600px) 450px, 86vw" />
-            <figcaption><h3>{p.title}</h3><p>{p.text}</p></figcaption>
-          </figure>
-        ))}
-      </div>
-      <div class="cdots">
-        {c.clasp.points.map((p, i) => (
-          <button type="button" aria-label={p.title} aria-current={i === 0 ? 'true' : 'false'}></button>
-        ))}
       </div>
     </div>
   </div>
@@ -593,14 +488,6 @@ const jsCopy = c.js;
 <section class="s-white">
   <div class="wrap">
     <h2 class="sec reveal">{c.kit.h2}</h2>
-    <Image
-      src={starterKit}
-      alt={c.kit.imgAlt}
-      widths={[480, 960]}
-      sizes="(min-width: 600px) 520px, 100vw"
-      class="photo r1610 reveal"
-      style="margin:4px 0 18px"
-    />
     <ol class="klist">
       {c.kit.items.map((it, i) => (
         <li class="reveal"><span class="knum" aria-hidden="true">{String(i + 1).padStart(2, '0')}.</span><div><b>{it.title}</b><span>{it.text}</span></div></li>
@@ -609,32 +496,11 @@ const jsCopy = c.js;
   </div>
 </section>
 
-<!-- PARTNERS -->
-<section class="s-gray">
+<!-- MID CTA -->
+<section class="s-gray mid-cta">
   <div class="wrap">
-    <h2 class="sec reveal">{c.partners.h2}</h2>
-    <div class="partners">
-      {partners.map((p) => {
-        const Tag = p.href ? 'a' : 'div';
-        return (
-          <Tag class="partner reveal" href={p.href}>
-            <Image
-              class="pimg"
-              src={p.photo}
-              alt={`${p.name}, ${p.place}`}
-              widths={[120, 180]}
-              sizes="60px"
-              style={`object-position:${p.pos}`}
-            />
-            <div class="ptxt"><b>{p.name}</b><span>{p.place}</span></div>
-          </Tag>
-        );
-      })}
-      <a class="partner partner-you reveal" href="#kontakt">
-        <div class="pplus" aria-hidden="true">+</div>
-        <div class="ptxt"><b>{c.partners.youTitle}</b><span>{c.partners.youText}</span></div>
-      </a>
-    </div>
+    <p class="reveal">{c.contact.lead}</p>
+    <a class="btn btn-gold reveal" href="#kontakt">{c.hero.cta}</a>
   </div>
 </section>
 
@@ -679,15 +545,6 @@ const jsCopy = c.js;
         <label for="lf-city">{c.contact.city}</label>
         <input id="lf-city" name="city" type="text" autocomplete="address-level2" required maxlength="80">
       </div>
-      <div class="field">
-        <label for="lf-salon">{c.contact.salon} <small>{c.contact.optional}</small></label>
-        <input id="lf-salon" name="salon" type="text" autocomplete="organization" maxlength="120">
-        <span class="salon-hint">{c.contact.salonHint}</span>
-      </div>
-      <div class="field">
-        <label for="lf-message">{c.contact.message} <small>{c.contact.optional}</small></label>
-        <textarea id="lf-message" name="message" maxlength="1000" placeholder={c.contact.messagePlaceholder}></textarea>
-      </div>
       <div class="hp" aria-hidden="true">
         <label for="lf-website">www</label>
         <input id="lf-website" name="website" type="text" tabindex="-1" autocomplete="off">
@@ -714,10 +571,6 @@ const jsCopy = c.js;
         <span class="ci"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-3 2a11 11 0 005 5l2-3 5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2z"/></svg></span>
         <span class="cd"><b>+48 573 818 260</b><span>{c.contact.whatsappLabel}</span></span>
       </a>
-      <a class="crow" href="mailto:piercinggentle@gmail.com" data-track="email">
-        <span class="ci"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M4 7l8 6 8-6"/></svg></span>
-        <span class="cd"><b>piercinggentle@gmail.com</b><span>E-mail</span></span>
-      </a>
       <a class="crow" href="https://instagram.com/inverness.poland" target="_blank" rel="noopener" data-track="instagram">
         <span class="ci"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="#9ec5f5" stroke="none"/></svg></span>
         <span class="cd"><b>@inverness.poland</b><span>Instagram</span></span>
@@ -732,36 +585,14 @@ const jsCopy = c.js;
 
     <div class="footer-note">
       {c.contact.footer}<br>
+      {c.hero.clientQ} <a href={`/${locale}`} data-consumer>{c.hero.clientLink}</a><br>
       Ursynowska 10/1, 02-605 Warszawa · <a href={`/${locale}`}>gentlepiercing.pl</a><br>
       <a href={`/${locale}/${PAGE_SLUGS.privacy[locale]}`}>{t(locale, 'cookies.policyLink')}</a> · <a href="#" data-gpc-open>{t(locale, 'cookies.footerLink')}</a>
     </div>
   </div>
 </section>
 
-<script is:inline>
-  document.querySelectorAll('[data-carousel]').forEach(function (root) {
-    var track = root.querySelector('.ctrack');
-    var slides = track.children;
-    var dots = root.querySelectorAll('.cdots button');
-    var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    function step() { return slides.length > 1 ? slides[1].offsetLeft - slides[0].offsetLeft : 1; }
-    function sync() {
-      var max = track.scrollWidth - track.clientWidth;
-      var i = track.scrollLeft >= max - 2 ? slides.length - 1 : Math.round(track.scrollLeft / step());
-      i = Math.max(0, Math.min(slides.length - 1, i));
-      dots.forEach(function (d, j) { d.setAttribute('aria-current', j === i ? 'true' : 'false'); });
-    }
-    track.addEventListener('scroll', function () { requestAnimationFrame(sync); }, { passive: true });
-    dots.forEach(function (d, j) {
-      d.addEventListener('click', function () {
-        var max = track.scrollWidth - track.clientWidth;
-        track.scrollTo({ left: Math.min(j * step(), max), behavior: reduce ? 'auto' : 'smooth' });
-      });
-    });
-  });
-</script>
-
-<script is:inline define:vars={{ whatsapp, jsCopy, sendingLabel: c.contact.sending, formEndpoint }}>
+<script is:inline define:vars={{ whatsapp, jsCopy, cityMap, sendingLabel: c.contact.sending, formEndpoint }}>
   // scroll reveal
   if ('IntersectionObserver' in window) {
     const io = new IntersectionObserver((entries) => {
@@ -799,11 +630,13 @@ const jsCopy = c.js;
   const submit = document.getElementById('lf-submit');
   const submitLabel = submit.textContent;
 
+  // pre-fill the city from ?city=<slug> (set in the ad URL)
+  const cityParam = (new URLSearchParams(location.search).get('city') || '').toLowerCase();
+  if (cityMap[cityParam] && !form.city.value) form.city.value = cityMap[cityParam];
+
   const waLink = (d) => {
     const text = jsCopy.waIntro + '\n' +
-      jsCopy.waName + ': ' + d.name + '\n' + jsCopy.waCity + ': ' + d.city + '\n' + jsCopy.waPhone + ': ' + d.phone +
-      (d.salon ? '\n' + jsCopy.waSalon + ': ' + d.salon : '') +
-      (d.message ? '\n' + d.message : '');
+      jsCopy.waName + ': ' + d.name + '\n' + jsCopy.waCity + ': ' + d.city + '\n' + jsCopy.waPhone + ': ' + d.phone;
     return whatsapp + '?text=' + encodeURIComponent(text);
   };
 
@@ -835,9 +668,7 @@ const jsCopy = c.js;
     const data = {
       name: form.name.value.trim(),
       phone: form.phone.value.trim(),
-      salon: form.salon.value.trim(),
       city: form.city.value.trim(),
-      message: form.message.value.trim(),
       consent: true,
       website: '',
       page: location.pathname,
@@ -853,15 +684,13 @@ const jsCopy = c.js;
         method: 'POST',
         headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
         body: JSON.stringify({
-          _subject: 'Zapytanie B2B: ' + (data.salon || data.name) + ', ' + data.city,
+          _subject: 'Zapytanie B2B: ' + data.name + ', ' + data.city,
           _template: 'table',
           _captcha: 'false',
           _honey: '',
           'Imię': data.name,
           'Telefon': data.phone,
           'Miasto': data.city,
-          'Salon': data.salon || '—',
-          'Wiadomość': data.message || '—',
           'WhatsApp': 'https://wa.me/' + waDigits,
           'Strona': location.href,
         }),
