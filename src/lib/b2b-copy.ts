@@ -16,7 +16,7 @@ export interface B2BCopy {
   title: string;
   description: string;
   topCta: string;
-  hero: { sub: string; h1: string; text: string; cta: string; clientQ: string; clientLink: string; orbitAlt: string };
+  hero: { sub: string; h1: string; text: string; cta: string; wa: string; clientQ: string; clientLink: string; orbitAlt: string };
   pillars: { h2: string; items: Array<{ title: string; text: string }> };
   system: {
     h2: string;
@@ -82,7 +82,8 @@ const pl: B2BCopy = {
     sub: 'Inverness MED Polska',
     h1: "Dodaj przekłuwanie uszu do oferty swojego salonu",
     text: "Medyczny system Inverness MED z USA, z którego korzystają salony w ponad 70 krajach. Sterylna jednorazowa kaseta przy każdym zabiegu. Szkolenie i zestaw startowy w pakiecie.",
-    cta: "Poznaj warunki współpracy",
+    cta: "Odbierz cennik i warunki",
+    wa: "Napisz na WhatsApp",
     clientQ: 'Chcesz przekłuć uszy sobie lub dziecku?',
     clientLink: 'Przekłuwanie uszu w Warszawie',
     orbitAlt: "Kolczyki Inverness MED wokół systemu do przekłuwania uszu",
@@ -183,19 +184,7 @@ const pl: B2BCopy = {
       },
       {
         q: "Czym Inverness MED różni się od pistoletu?",
-        a: "Pistolet przebija ucho uderzeniem, a jego elementy często nie są jednorazowe. W Inverness MED przekłucie wykonuje się płynnym naciskiem, a kaseta z kolczykiem jest sterylna i jednorazowa. Szczegóły opisaliśmy w porównaniu Inverness MED i pistoletu na naszym blogu.",
-        link: {
-          href: "/pl/blog/inverness-med-vs-pistolet-co-jest-bezpieczniejsze",
-          label: "Inverness MED czy pistolet?",
-        },
-      },
-      {
-        q: "Gdzie przekłuć uszy systemem Inverness MED w Warszawie?",
-        a: "W studiu Gentle Piercing na Mokotowie i w salonach partnerskich wymienionych wyżej.",
-        link: {
-          href: "/pl",
-          label: "Studio Gentle Piercing",
-        },
+        a: "Pistolet przebija ucho uderzeniem, a jego elementy często nie są jednorazowe. W Inverness MED przekłucie wykonuje się płynnym naciskiem, a kaseta z kolczykiem jest sterylna i jednorazowa.",
       },
       {
         q: "Ile kosztuje zestaw startowy i jakie są rabaty?",
@@ -217,7 +206,7 @@ const pl: B2BCopy = {
     city: 'Miasto',
     consent:
       'Zgadzam się na kontakt. Dane wykorzystamy tylko do odpowiedzi na Twoje zapytanie.',
-    submit: 'Poznaj warunki',
+    submit: 'Poproś o cennik i rozmowę',
     submitNote: "Bez zobowiązań. Oddzwonimy w ciągu jednego dnia roboczego.",
     sending: 'Wysyłanie…',
     okTitle: 'Dziękujemy!',
@@ -256,7 +245,8 @@ const ru: B2BCopy = {
     sub: 'Inverness MED Польша',
     h1: "Добавьте прокол ушей в услуги вашего салона",
     text: "Медицинская система Inverness MED из США. Ей пользуются салоны в более чем 70 странах. Стерильная одноразовая кассета при каждой процедуре. Обучение и стартовый набор в комплекте.",
-    cta: "Узнать условия сотрудничества",
+    cta: "Получить цены и условия",
+    wa: "Написать в WhatsApp",
     clientQ: 'Хотите проколоть уши себе или ребёнку?',
     clientLink: 'Прокол ушей в Варшаве',
     orbitAlt: "Серьги Inverness MED вокруг системы для прокола ушей",
@@ -357,19 +347,7 @@ const ru: B2BCopy = {
       },
       {
         q: "Чем Inverness MED отличается от пистолета?",
-        a: "Пистолет пробивает ухо ударом, а его детали часто не одноразовые. В Inverness MED прокол делается плавным нажатием, а кассета с серьгой стерильная и одноразовая. Подробно мы сравнили оба метода в блоге.",
-        link: {
-          href: "/ru/blog/inverness-med-ili-pistolet-chto-bezopasnee",
-          label: "Inverness MED или пистолет?",
-        },
-      },
-      {
-        q: "Где проколоть уши системой Inverness MED в Варшаве?",
-        a: "В студии Gentle Piercing на Мокотуве и в салонах-партнёрах из списка выше.",
-        link: {
-          href: "/ru",
-          label: "Студия Gentle Piercing",
-        },
+        a: "Пистолет пробивает ухо ударом, а его детали часто не одноразовые. В Inverness MED прокол делается плавным нажатием, а кассета с серьгой стерильная и одноразовая.",
       },
       {
         q: "Сколько стоит стартовый набор и какие скидки?",
@@ -391,7 +369,7 @@ const ru: B2BCopy = {
     city: 'Город',
     consent:
       'Я согласен(на) на связь. Данные используются только для ответа на ваш запрос.',
-    submit: 'Узнать условия',
+    submit: 'Получить цены и условия',
     submitNote: "Ни к чему не обязывает. Перезвоним в течение одного рабочего дня.",
     sending: 'Отправляем…',
     okTitle: 'Спасибо!',
@@ -430,7 +408,8 @@ const uk: B2BCopy = {
     sub: 'Inverness MED Польща',
     h1: "Додайте проколювання вух до послуг вашого салону",
     text: "Медична система Inverness MED із США. Нею користуються салони в понад 70 країнах. Стерильна одноразова касета під час кожної процедури. Навчання й стартовий набір у комплекті.",
-    cta: "Дізнатися умови співпраці",
+    cta: "Отримати ціни й умови",
+    wa: "Написати у WhatsApp",
     clientQ: 'Хочете проколоти вуха собі чи дитині?',
     clientLink: 'Прокол вух у Варшаві',
     orbitAlt: "Сережки Inverness MED навколо системи для проколювання вух",
@@ -531,19 +510,7 @@ const uk: B2BCopy = {
       },
       {
         q: "Чим Inverness MED відрізняється від пістолета?",
-        a: "Пістолет пробиває вухо ударом, а його деталі часто не одноразові. В Inverness MED прокол робиться плавним натисканням, а касета із сережкою стерильна й одноразова. Детально ми порівняли обидва методи в блозі.",
-        link: {
-          href: "/uk/blog/inverness-med-vs-pistolet-yakii-metod-prokolu-vukh-bezpechnishii",
-          label: "Inverness MED чи пістолет?",
-        },
-      },
-      {
-        q: "Де проколоти вуха системою Inverness MED у Варшаві?",
-        a: "У студії Gentle Piercing на Мокотові та в салонах-партнерах зі списку вище.",
-        link: {
-          href: "/uk",
-          label: "Студія Gentle Piercing",
-        },
+        a: "Пістолет пробиває вухо ударом, а його деталі часто не одноразові. В Inverness MED прокол робиться плавним натисканням, а касета із сережкою стерильна й одноразова.",
       },
       {
         q: "Скільки коштує стартовий набір і які знижки?",
@@ -565,7 +532,7 @@ const uk: B2BCopy = {
     city: 'Місто',
     consent:
       'Я погоджуюся на зв’язок. Дані використовуються лише для відповіді на ваш запит.',
-    submit: 'Дізнатися умови',
+    submit: 'Отримати ціни й умови',
     submitNote: "Ні до чого не зобов’язує. Передзвонимо протягом одного робочого дня.",
     sending: 'Надсилаємо…',
     okTitle: 'Дякуємо!',
@@ -604,7 +571,8 @@ const en: B2BCopy = {
     sub: 'Inverness MED Poland',
     h1: "Add ear piercing to your salon's services",
     text: "The Inverness MED medical system from the USA, used by salons in more than 70 countries. A sterile single-use cassette for every procedure. Training and a starter kit included.",
-    cta: "See partnership terms",
+    cta: "Get prices and terms",
+    wa: "Message us on WhatsApp",
     clientQ: 'Want your or your child\'s ears pierced?',
     clientLink: 'Ear piercing in Warsaw',
     orbitAlt: "Inverness MED earrings around the ear piercing system",
@@ -705,19 +673,7 @@ const en: B2BCopy = {
       },
       {
         q: "How is Inverness MED different from a piercing gun?",
-        a: "A gun punches through the ear with force, and its parts are often not single-use. With Inverness MED the piercing is done with smooth pressure, and the earring cassette is sterile and single-use. We compared both methods in detail on our blog.",
-        link: {
-          href: "/en/blog/inverness-vs-gun",
-          label: "Inverness MED vs piercing gun",
-        },
-      },
-      {
-        q: "Where can I get ears pierced with Inverness MED in Warsaw?",
-        a: "At the Gentle Piercing studio in Mokotów and at the partner salons listed above.",
-        link: {
-          href: "/en",
-          label: "Gentle Piercing studio",
-        },
+        a: "A gun punches through the ear with force, and its parts are often not single-use. With Inverness MED the piercing is done with smooth pressure, and the earring cassette is sterile and single-use.",
       },
       {
         q: "How much is the starter kit and what discounts are there?",
@@ -739,7 +695,7 @@ const en: B2BCopy = {
     city: 'City',
     consent:
       'I agree to be contacted. My details are used only to reply to my enquiry.',
-    submit: 'Get the details',
+    submit: 'Get prices and terms',
     submitNote: "No obligation. We will call back within one business day.",
     sending: 'Sending…',
     okTitle: 'Thank you!',

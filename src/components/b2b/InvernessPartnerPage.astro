@@ -217,6 +217,9 @@ const jsCopy = c.js;
   .hero .sub{font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#9ec5f5;margin-bottom:20px}
   .hero p{color:#cfe0f5;font-size:16px;max-width:30em;margin-bottom:30px}
   .hero-cta{display:flex;gap:12px;flex-wrap:wrap}
+  .hero-wa{display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:14px 22px;border-radius:999px;background:#128c4a;color:#fff;font-weight:700;font-size:15px;text-decoration:none;transition:transform .2s,background .2s}
+  .hero-wa svg{width:20px;height:20px;fill:#fff;flex:none}
+  .hero-wa:hover{background:#0f7a40;transform:scale(1.02)}
   .hero-photo{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:var(--radius);margin-top:34px;box-shadow:0 24px 50px -24px rgba(0,0,0,.6)}
   .btn{display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:15px;text-decoration:none;padding:14px 22px;border-radius:999px;transition:transform .2s,box-shadow .2s;border:0;cursor:pointer;font-family:inherit}
   .btn:active{transform:scale(.97)}
@@ -328,6 +331,7 @@ const jsCopy = c.js;
   .footer-note a{color:#bcd4f2}
 
   /* ---------- lead form ---------- */
+  .lead-form[hidden],.form-ok[hidden],.form-msg[hidden]{display:none!important}
   .lead-form{display:flex;flex-direction:column;gap:14px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.16);border-radius:18px;padding:22px 18px}
   .field{display:flex;flex-direction:column;gap:6px}
   .field label{font-size:13px;font-weight:700;color:#dbe7f7}
@@ -388,6 +392,7 @@ const jsCopy = c.js;
     <p>{c.hero.text}</p>
     <div class="hero-cta">
       <a class="btn btn-gold" href="#kontakt">{c.hero.cta}</a>
+      <a class="hero-wa" id="hero-wa" href={whatsapp} target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12.04 2a9.9 9.9 0 0 0-8.5 14.9L2 22l5.25-1.38A9.9 9.9 0 1 0 12.04 2Zm0 18.1a8.2 8.2 0 0 1-4.18-1.14l-.3-.18-3.1.82.83-3.02-.2-.31a8.2 8.2 0 1 1 6.95 3.83Zm4.5-6.13c-.25-.12-1.46-.72-1.69-.8-.23-.09-.39-.12-.56.12-.16.25-.64.8-.78.97-.14.16-.29.18-.54.06-.25-.12-1.04-.38-1.98-1.22-.73-.65-1.23-1.46-1.37-1.7-.14-.25-.02-.38.1-.5.11-.11.25-.29.37-.43.12-.15.16-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.4-.42-.56-.42h-.47c-.16 0-.43.06-.65.31-.23.25-.86.84-.86 2.05s.88 2.38 1 2.55c.12.16 1.73 2.64 4.2 3.7.59.26 1.05.41 1.4.52.59.19 1.13.16 1.55.1.47-.07 1.46-.6 1.66-1.18.21-.58.21-1.07.14-1.18-.06-.1-.23-.16-.48-.29Z"/></svg>{c.hero.wa}</a>
     </div>
     <Image src={starterKit} alt={c.kit.imgAlt} widths={[480, 960]} sizes="(min-width: 600px) 520px, 100vw" loading="eager" class="hero-photo" />
   </div>
@@ -449,10 +454,6 @@ const jsCopy = c.js;
         sizes="(min-width: 600px) 470px, 100vw"
         class="photo r1610"
       />
-      <h3>{c.system.listTitle}</h3>
-      <ul class="checks">
-        {c.system.list.map((item) => <li><span class="ck" set:html={check} />{item}</li>)}
-      </ul>
       <div class="material">{c.system.materialBefore} <b>{c.system.materialGold}</b>.</div>
       <a class="cert-prev" href="/certificates/Declaration-of-Conformity.pdf" target="_blank" rel="noopener"><Image src={certDoc} alt={c.system.docLabel} widths={[400, 700]} sizes="260px" /></a>
       <div class="docs">
@@ -633,6 +634,16 @@ const jsCopy = c.js;
   // pre-fill the city from ?city=<slug> (set in the ad URL)
   const cityParam = (new URLSearchParams(location.search).get('city') || '').toLowerCase();
   if (cityMap[cityParam] && !form.city.value) form.city.value = cityMap[cityParam];
+  const heroSub = document.querySelector('.hero .sub');
+  if (cityMap[cityParam] && heroSub) heroSub.textContent += ' \u00b7 ' + cityMap[cityParam];
+  const heroWa = document.getElementById('hero-wa');
+  if (heroWa) {
+    const waText = jsCopy.waIntro + (cityMap[cityParam] ? ' (' + cityMap[cityParam] + ')' : '');
+    heroWa.href = whatsapp + '?text=' + encodeURIComponent(waText);
+    heroWa.addEventListener('click', () => {
+      if (typeof gtag === 'function') gtag('event', 'whatsapp_click', { lead_type: 'b2b', city: cityMap[cityParam] || '', language: document.documentElement.lang });
+    });
+  }
 
   const waLink = (d) => {
     const text = jsCopy.waIntro + '\n' +
