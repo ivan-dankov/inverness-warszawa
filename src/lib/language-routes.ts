@@ -17,31 +17,31 @@ export const languages: Record<string, LanguageConfig> = {
     name: 'Polski',
     flag: '🇵🇱',
     title: 'Gentle Piercing Warszawa | Bezpieczne przekłuwanie uszu',
-    description: 'Medyczne przekłuwanie uszu w Warszawie systemem Inverness MED. Sterylne kolczyki tytan/niob. Dla dzieci 0+ i dorosłych, spokojny, bezbolesny zabieg.',
+    description: 'Przekłuwanie uszu w Warszawie systemem Inverness MED. Sterylne kolczyki tytan/niob. Dla dzieci 0+ i dorosłych, spokojny, bezbolesny zabieg.',
     path: '/pl'
   },
   uk: {
     code: 'uk',
     name: 'Українська',
     flag: '🇺🇦',
-    title: 'Gentle Piercing Варшава | Безпечний медичний прокол вух',
-    description: 'Медичний прокол вух у Варшаві системою Inverness MED. Стерильні титанові/ніобієві сережки. Для дітей 0+ та дорослих, спокійна безболісна процедура.',
+    title: 'Gentle Piercing Варшава | Безпечний прокол вух',
+    description: 'Прокол вух у Варшаві системою Inverness MED. Стерильні титанові/ніобієві сережки. Для дітей 0+ та дорослих, спокійна безболісна процедура.',
     path: '/uk'
   },
   ru: {
     code: 'ru',
     name: 'Русский',
     flag: '⚪',
-    title: 'Gentle Piercing Варшава | Безопасный медпрокол ушей',
-    description: 'Медицинский прокол ушей в Варшаве системой Inverness MED. Стерильные титановые/ниобиевые серьги. Для детей 0+ и взрослых, спокойная безболезненная процедура.',
+    title: 'Gentle Piercing Варшава | Безопасный прокол ушей',
+    description: 'Прокол ушей в Варшаве системой Inverness MED. Стерильные титановые/ниобиевые серьги. Для детей 0+ и взрослых, спокойная безболезненная процедура.',
     path: '/ru'
   },
   en: {
     code: 'en',
     name: 'English',
     flag: '🇬🇧',
-    title: 'Gentle Piercing Warsaw | Safe medical ear piercing',
-    description: 'Medical ear piercing in Warsaw with the Inverness MED system. Sterile titanium/niobium earrings for children 0+ and adults. Gentle, low-pain service.',
+    title: 'Gentle Piercing Warsaw | Safe ear piercing',
+    description: 'Ear piercing in Warsaw with the Inverness MED system. Sterile titanium/niobium earrings for children 0+ and adults. Gentle, low-pain service.',
     path: '/en'
   }
 };

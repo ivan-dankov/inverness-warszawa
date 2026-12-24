@@ -73,7 +73,7 @@
   },
   "services": {
     "title": "Наши услуги",
-    "subtitle": "Профессиональный прокол ушей с использованием сертифицированной медицинской системы",
+    "subtitle": "Профессиональный прокол ушей системой Inverness MED",
     "cards": [
       {
         "title": "Прокол хряща (helix, tragus, conch) и мочки уха (lobe)",
@@ -278,7 +278,7 @@
         "healing": "Быстрое и чистое — ткань разделяется, а не разрывается",
         "childrenSuitability": "Указание Inverness с рождения (0+)",
         "cartilageSuitability": "Идеален для мочки и хряща",
-        "features": "Медицинская система внесена в базу FDA"
+        "features": "Система внесена в базу FDA"
       }
     }
   },
@@ -353,7 +353,7 @@
   "footer": {
     "company": {
       "title": "Gentle Piercing",
-      "description": "Профессиональный прокол ушей медицинской системой"
+      "description": "Профессиональный прокол ушей системой Inverness MED"
     },
     "services": {
       "title": "Услуги",

@@ -73,7 +73,7 @@
   },
   "services": {
     "title": "Our Services",
-    "subtitle": "Professional ear piercing using certified medical system",
+    "subtitle": "Professional ear piercing with the Inverness MED system",
     "cards": [
       {
         "title": "Cartilage (helix, tragus, conch) and earlobe (lobe) piercing",
@@ -278,7 +278,7 @@
         "healing": "Fast and clean — tissue is separated, not torn",
         "childrenSuitability": "Inverness indication from birth (0+)",
         "cartilageSuitability": "Ideal for both lobe and cartilage",
-        "features": "Medical system listed in the FDA device database"
+        "features": "System listed in the FDA device database"
       }
     }
   },
@@ -353,7 +353,7 @@
   "footer": {
     "company": {
       "title": "Gentle Piercing",
-      "description": "Professional ear piercing with medical system"
+      "description": "Professional ear piercing with the Inverness MED system"
     },
     "services": {
       "title": "Services",

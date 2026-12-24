@@ -82,7 +82,7 @@ async function importPageSEO() {
     pl: {
       home: {
         title: 'Gentle Piercing Warszawa | Bezpieczne przekłuwanie uszu',
-        description: 'Medyczne przekłuwanie uszu w Warszawie systemem Inverness MED. Sterylne kolczyki tytan/niob. Dla dzieci 0+ i dorosłych, spokojny, bezbolesny zabieg.',
+        description: 'Przekłuwanie uszu w Warszawie systemem Inverness MED. Sterylne kolczyki tytan/niob. Dla dzieci 0+ i dorosłych, spokojny, bezbolesny zabieg.',
       },
       aftercare: {
         title: 'Pielęgnacja po przekłuciu uszu | Gentle Piercing Warszawa',
@@ -95,7 +95,7 @@ async function importPageSEO() {
     },
     uk: {
       home: {
-        title: 'Gentle Piercing Варшава | Безпечний медичний прокол вух',
+        title: 'Gentle Piercing Варшава | Безпечний прокол вух',
         description: 'Медичний прокол вух у Варшаві системою Inverness MED. Стерильні титанові/ніобієві сережки. Для дітей 0+ та дорослих, спокійна безболісна процедура.',
       },
       aftercare: {
@@ -109,7 +109,7 @@ async function importPageSEO() {
     },
     ru: {
       home: {
-        title: 'Gentle Piercing Варшава | Безопасный медпрокол ушей',
+        title: 'Gentle Piercing Варшава | Безопасный прокол ушей',
         description: 'Медицинский прокол ушей в Варшаве системой Inverness MED. Стерильные титановые/ниобиевые серьги. Для детей 0+ и взрослых, спокойная безболезненная процедура.',
       },
       aftercare: {
@@ -123,8 +123,8 @@ async function importPageSEO() {
     },
     en: {
       home: {
-        title: 'Gentle Piercing Warsaw | Safe medical ear piercing',
-        description: 'Medical ear piercing in Warsaw with the Inverness MED system. Sterile titanium/niobium earrings for children 0+ and adults. Gentle, low-pain service.',
+        title: 'Gentle Piercing Warsaw | Safe ear piercing',
+        description: 'Ear piercing in Warsaw with the Inverness MED system. Sterile titanium/niobium earrings for children 0+ and adults. Gentle, low-pain service.',
       },
       aftercare: {
         title: 'Ear Piercing Aftercare | Gentle Piercing Warsaw',

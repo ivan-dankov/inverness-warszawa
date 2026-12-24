@@ -1,6 +1,6 @@
 # Gentle Piercing
 
-> Medical ear piercing studio in Warsaw Mokotów. Inverness Med system (not a piercing gun) for children 0+ and adults. Lobe and cartilage.
+> Ear piercing studio in Warsaw Mokotów. Inverness Med system (not a piercing gun) for children 0+ and adults. Lobe and cartilage.
 
 Companion to `/llms.txt`. This file is the longer map: page-level facts, all locales, district spokes, and the full blog set. Prefer `/llms.txt` for a short overview.
 
